@@ -1,0 +1,11 @@
+# Static site: a single self-contained HTML page with inline CSS/JS.
+# No framework, package manager or build step is needed.
+[build]
+  publish = "."
+  command = ""
+
+# The page isn't named index.html, so serve it at the site root.
+[[redirects]]
+  from = "/"
+  to = "/la_tansa_gas_center_pondok_modern_darussalam_gontor.html"
+  status = 200
