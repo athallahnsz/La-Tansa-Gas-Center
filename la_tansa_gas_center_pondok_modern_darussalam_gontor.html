@@ -1,0 +1,2689 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Tansa Gas Center — Pondok Modern Darussalam Gontor</title>
+<style>
+:root{
+  --bg:#f4f7f5;
+  --c1:#ffffff;
+  --c2:#eef4f0;
+  --bd:#d5e2da;
+  --tx:#0f172a;
+  --m:#5b6b62;
+  --p:#0b4619;
+  --pm:#15803d;
+  --pl:#166534;
+  --pb:#e8f5ec;
+  --d:#dc2626;
+  --db:#fef2f2;
+  --bl:#1d4ed8;
+  --blb:#eff6ff;
+  --g:#b45309;
+  --gb:#fffbeb;
+  --sh:0 6px 20px rgba(11,70,25,.07);
+}
+html[data-theme="dark"]{
+  --bg:#0b120e;
+  --c1:#131f18;
+  --c2:#1a2920;
+  --bd:#283d30;
+  --tx:#f1f5f9;
+  --m:#94a3b8;
+  --p:#062c10;
+  --pm:#22c55e;
+  --pl:#4ade80;
+  --pb:#132e1e;
+  --d:#f87171;
+  --db:#2c1414;
+  --bl:#60a5fa;
+  --blb:#142238;
+  --g:#fbbf24;
+  --gb:#2b210e;
+  --sh:0 8px 24px rgba(0,0,0,.38);
+}
+
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after{
+  transition:
+    background-color .45s cubic-bezier(.22,1,.36,1),
+    color .45s cubic-bezier(.22,1,.36,1),
+    border-color .45s cubic-bezier(.22,1,.36,1),
+    box-shadow .45s cubic-bezier(.22,1,.36,1) !important;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Tahoma,Arial,sans-serif}
+body{background:var(--bg);color:var(--tx);padding-bottom:64px;overflow-x:hidden}
+.hide{display:none!important}
+
+/* LAYAR PEMBUKA */
+#splashScreen{
+  position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(145deg,#062c10 0%,#0b4619 52%,#15803d 100%);
+  color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;
+  transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1),visibility .55s;
+}
+#splashScreen.splash-hide{opacity:0;transform:scale(1.04);visibility:hidden;pointer-events:none}
+.splash-logo-wrap{
+  width:110px;height:110px;border-radius:26px;background:#ffffff;
+  border:3px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;
+  padding:8px;margin-bottom:18px;box-shadow:0 16px 38px rgba(0,0,0,.32);
+  animation:pulseFloat 1.8s ease-in-out infinite;
+}
+@keyframes pulseFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.03)}}
+.splash-loader{width:150px;height:4px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden;margin-top:18px}
+.splash-bar{height:100%;width:45%;background:#4ade80;border-radius:99px;animation:loadSweep 1.1s ease-in-out infinite alternate}
+@keyframes loadSweep{from{transform:translateX(-15%)}to{transform:translateX(135%)}}
+
+/* KEPALA HALAMAN */
+.hdr{
+  position:sticky;top:0;z-index:80;
+  background:linear-gradient(135deg,#0b4619,#14532d);color:#fff;
+  padding:11px 16px;box-shadow:0 4px 16px rgba(0,0,0,.18);
+}
+.hdr-in{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand-box{display:flex;align-items:center;gap:11px}
+.hdr-logo{
+  width:46px;height:46px;border-radius:12px;background:#ffffff;padding:3px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.brand h1{font-size:15.5px;font-weight:800;letter-spacing:.2px;line-height:1.25}
+.brand p{font-size:11.5px;opacity:.92;margin-top:2px;font-weight:600}
+.hdr-acts{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.clock-chip{
+  font-size:11px;background:rgba(255,255,255,.13);padding:5px 10px;border-radius:99px;
+  border:1px solid rgba(255,255,255,.2);display:flex;gap:6px;align-items:center;font-weight:600;
+}
+.theme-quick-btn{
+  background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);
+  padding:6px 11px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;transition:transform .2s,background .25s;
+}
+.theme-quick-btn:hover{background:rgba(255,255,255,.26)}
+.theme-quick-btn:active{transform:scale(.95)}
+
+.notif-chip{
+  background:#dc2626;color:#fff;border:none;padding:6px 11px;border-radius:99px;
+  font-size:12px;font-weight:800;cursor:pointer;animation:pulseBadge 1.4s infinite;
+}
+@keyframes pulseBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
+.btn-out{
+  background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);
+  padding:6px 12px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;
+  transition:background .2s,transform .2s;
+}
+.btn-out:hover{background:rgba(255,255,255,.28)}
+.btn-out:active{transform:scale(.96)}
+
+/* SPANDUK PENGGUNA AKTIF */
+.ubanner{
+  background:var(--c1);border-bottom:1px solid var(--bd);padding:9px 16px;
+  font-size:12.5px;font-weight:700;
+}
+.ubanner-in{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ubadge{background:var(--pb);color:var(--pl);padding:3px 10px;border-radius:99px;font-size:11.5px;border:1px solid var(--pm)}
+
+/* ANIMASI PERPINDAHAN TAMPILAN */
+.view-stage{
+  opacity:1;transform:translateY(0) scale(1);
+  transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1);
+}
+.view-stage.view-entering{opacity:0;transform:translateY(14px) scale(.992)}
+
+.tab-pane{
+  opacity:1;transform:translateY(0);
+  transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1);
+}
+.tab-pane.tab-entering{opacity:0;transform:translateY(10px)}
+
+.panel-anim{
+  opacity:1;transform:translateY(0);
+  transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1);
+}
+.panel-anim.panel-entering{opacity:0;transform:translateY(8px)}
+
+/* IDENTITAS HALAMAN MASUK */
+.login-brand-hero{
+  text-align:center;padding:8px 6px 14px;border-bottom:1px dashed var(--bd);margin-bottom:15px;
+}
+.login-logo-card{
+  width:96px;height:96px;margin:0 auto 12px;background:#ffffff;border-radius:22px;
+  padding:7px;border:2px solid var(--bd);box-shadow:0 8px 22px rgba(11,70,25,.12);
+  display:flex;align-items:center;justify-content:center;
+}
+.login-welcome-title{
+  font-size:17.5px;font-weight:800;color:var(--pl);line-height:1.3;
+}
+.login-welcome-sub{
+  font-size:12.5px;font-weight:700;color:var(--m);margin-top:4px;
+}
+
+/* TATA LETAK & KARTU */
+.wrap{max-width:520px;margin:20px auto;padding:0 14px}
+.app-shell{max-width:1160px;margin:16px auto;padding:0 14px;display:grid;grid-template-columns:265px 1fr;gap:16px;align-items:start}
+@media(max-width:840px){.app-shell{grid-template-columns:1fr}}
+
+.card{
+  background:var(--c1);border:1px solid var(--bd);border-radius:16px;
+  padding:16px;box-shadow:var(--sh);margin-bottom:14px;
+}
+.ctitle{
+  font-size:14.5px;font-weight:800;color:var(--pl);margin-bottom:12px;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+
+/* NAVIGASI MENU */
+.tabs{
+  background:var(--c1);border:1px solid var(--bd);border-radius:16px;padding:8px;
+  box-shadow:var(--sh);display:flex;flex-direction:column;gap:5px;position:sticky;top:76px;
+}
+@media(max-width:840px){
+  .tabs{position:static;flex-direction:row;overflow-x:auto;padding:7px;border-radius:13px}
+}
+.tbtn{
+  width:100%;text-align:start;background:transparent;color:var(--tx);border:none;
+  padding:10px 12px;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;
+  white-space:nowrap;transition:background .25s ease,color .25s ease,transform .18s ease,box-shadow .25s ease;
+}
+.tbtn:hover{background:var(--c2)}
+.tbtn:active{transform:scale(.97)}
+.tbtn.act{background:var(--pm);color:#fff;box-shadow:0 4px 12px rgba(21,128,61,.26)}
+
+/* ELEMEN FORMULIR */
+.fg{margin-bottom:12px}
+.fg label{display:block;font-size:12px;font-weight:700;color:var(--m);margin-bottom:5px}
+input[type="text"],input[type="password"],input[type="number"],input[type="date"],input[type="tel"],select{
+  width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--bd);
+  background:var(--c2);color:var(--tx);font-size:13.5px;outline:none;
+  transition:border-color .22s ease,background-color .25s ease,box-shadow .22s ease;
+}
+input:focus,select:focus{border-color:var(--pm);box-shadow:0 0 0 3px rgba(21,128,61,.14)}
+
+.btn{
+  width:100%;padding:11px 14px;border:none;border-radius:11px;font-size:13.5px;
+  font-weight:800;cursor:pointer;transition:transform .18s ease,opacity .2s ease,box-shadow .22s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.52;cursor:not-allowed}
+.btn-p{background:var(--pm);color:#fff;box-shadow:0 4px 14px rgba(21,128,61,.24)}
+.btn-p:hover:not(:disabled){opacity:.94}
+.btn-d{background:var(--d);color:#fff}
+.btn-g{background:var(--c2);color:var(--tx);border:1px solid var(--bd)}
+.btn-s{
+  padding:6px 11px;border-radius:8px;border:none;font-size:12px;font-weight:700;
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;
+  transition:transform .16s ease,opacity .2s ease;
+}
+.btn-s:active{transform:scale(.96)}
+
+/* PILIHAN PERAN & ZONA */
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.rcard{
+  background:var(--c2);border:2px solid var(--bd);border-radius:12px;padding:11px 6px;
+  text-align:center;font-size:12px;font-weight:800;cursor:pointer;
+  transition:all .24s cubic-bezier(.22,1,.36,1);
+}
+.rcard:hover{border-color:var(--pm)}
+.rcard:active{transform:scale(.96)}
+.rcard.sel{background:var(--pb);border-color:var(--pm);color:var(--pl);box-shadow:0 4px 12px rgba(21,128,61,.16)}
+
+.lgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.lbtn{
+  background:var(--c2);border:1.5px solid var(--bd);color:var(--tx);padding:10px;
+  border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;
+  transition:all .22s cubic-bezier(.22,1,.36,1);
+}
+.lbtn:active{transform:scale(.97)}
+.lbtn.act{background:var(--pb);border-color:var(--pm);color:var(--pl);box-shadow:0 3px 10px rgba(21,128,61,.15)}
+
+/* PRODUK & JUMLAH TABUNG */
+.prow{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:12px;background:var(--c2);border:1px solid var(--bd);border-radius:12px;margin-bottom:9px;
+}
+.qbox{display:flex;align-items:center;gap:8px}
+.qbtn{
+  width:32px;height:32px;border-radius:9px;border:1.5px solid var(--bd);
+  background:var(--c1);color:var(--tx);font-size:16px;font-weight:800;cursor:pointer;
+  transition:transform .15s ease,background .2s ease;
+}
+.qbtn:active:not(:disabled){transform:scale(.9)}
+.qbtn:disabled{opacity:.4;cursor:not-allowed}
+
+.pill{display:inline-block;margin-top:5px;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700}
+.sok{background:var(--pb);color:var(--pl)}
+.slow{background:var(--gb);color:var(--g)}
+.semp{background:var(--db);color:var(--d)}
+.pblue{background:var(--blb);color:var(--bl)}
+
+.pay-split-box{padding:11px;border-radius:11px;border:1.5px solid var(--bd);background:var(--c2);margin-bottom:10px}
+.pay-split-box.for5{border-inline-start:4px solid var(--g)}
+.pay-split-box.for12{border-inline-start:4px solid var(--bl)}
+
+/* GRID & KOTAK RINGKASAN */
+.pc-grid-even{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:740px){.pc-grid-even{grid-template-columns:1fr}}
+.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sgrid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:14px}
+@media(max-width:780px){.sgrid-5{grid-template-columns:repeat(2,1fr)}}
+.sbox{
+  background:var(--c1);border:1px solid var(--bd);border-radius:13px;padding:11px 12px;
+  box-shadow:var(--sh);
+}
+.sbox span{display:block;font-size:11px;color:var(--m);font-weight:700}
+.sbox strong{display:block;font-size:15px;margin-top:3px;font-weight:800}
+
+/* KARTU PESANAN */
+.oitem{
+  background:var(--c1);border:1px solid var(--bd);border-inline-start:4px solid var(--pm);
+  border-radius:14px;padding:13px;margin-bottom:11px;box-shadow:var(--sh);
+}
+.oitem.bon{border-inline-start-color:var(--d)}
+.oitem.can{border-inline-start-color:#94a3b8;opacity:.75}
+.odet{font-size:12.5px;line-height:1.55;margin-top:7px;color:var(--tx)}
+
+.date-hero{
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+  background:var(--pb);color:var(--pl);padding:6px 10px;border-radius:8px;
+  font-size:12px;font-weight:800;margin-bottom:8px;
+}
+.date-hero.tomorrow{background:var(--blb);color:var(--bl)}
+.date-tag{font-size:10.5px;padding:2px 7px;border-radius:5px;font-weight:800}
+.tag-today{background:var(--pm);color:#fff}
+.tag-tmrw{background:var(--bl);color:#fff}
+.rollover-badge{
+  font-size:11px;font-weight:700;background:var(--gb);color:var(--g);
+  border:1px solid var(--g);padding:4px 8px;border-radius:7px;margin-bottom:7px;
+}
+
+.info{
+  background:var(--pb);border:1px solid var(--pm);color:var(--pl);
+  padding:10px 12px;border-radius:11px;font-size:12px;line-height:1.45;margin-bottom:12px;
+}
+.warn-closed{
+  background:var(--db);border:1px solid var(--d);color:var(--d);
+  padding:10px 12px;border-radius:11px;font-size:12.5px;line-height:1.45;margin-bottom:12px;
+}
+
+/* PENYARINGAN & PENGELOMPOKAN */
+.filter-panel{
+  background:var(--c1);border:1px solid var(--bd);border-radius:14px;
+  padding:11px;margin-bottom:12px;box-shadow:var(--sh);
+}
+.search-compact{margin-bottom:8px}
+.filter-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.filter-row-2{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:7px}
+@media(max-width:560px){.filter-row,.filter-row-2{grid-template-columns:1fr}}
+
+.sec-heading{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:13px;font-weight:800;color:var(--pl);margin:12px 0 8px;
+}
+.resched-box{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  margin-top:9px;padding-top:9px;border-top:1px dashed var(--bd);
+}
+.resched-box input[type="date"]{width:auto;padding:5px 8px;font-size:12px}
+
+.zone-sec{background:var(--c1);border:1px solid var(--bd);border-radius:14px;overflow:hidden;margin-bottom:13px;box-shadow:var(--sh)}
+.zone-hdr{background:var(--p);color:#fff;padding:10px 13px;font-size:13px;font-weight:800;display:flex;justify-content:space-between}
+.zone-body{padding:11px}
+.date-grp{margin-bottom:10px}
+.date-grp-title{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--pl);margin-bottom:6px}
+.acc-bon-card{background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:7px}
+
+.recap-grp-card{background:var(--c1);border:1px solid var(--bd);border-radius:14px;overflow:hidden;margin-bottom:12px;box-shadow:var(--sh)}
+.recap-grp-hdr{background:var(--pm);color:#fff;padding:9px 13px;font-size:12.5px;font-weight:800;display:flex;justify-content:space-between}
+.recap-grp-hdr.kotor{background:var(--bl)}
+.recap-grp-body{padding:11px}
+.recap-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:8px}
+.recap-mini-box{background:var(--c2);border:1px solid var(--bd);border-radius:9px;padding:7px 9px}
+.recap-mini-box span{display:block;font-size:10.5px;color:var(--m);font-weight:700}
+.recap-mini-box strong{display:block;font-size:13px;margin-top:2px}
+
+.log-row,.pw-row{
+  background:var(--c2);border:1px solid var(--bd);border-radius:10px;
+  padding:9px 11px;margin-bottom:8px;font-size:12.5px;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+
+/* PILIHAN MODE TAMPILAN */
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.theme-opt{
+  padding:11px 9px;border-radius:11px;border:2px solid var(--bd);background:var(--c2);
+  font-size:12.5px;font-weight:800;text-align:center;cursor:pointer;
+  transition:all .25s cubic-bezier(.22,1,.36,1);
+}
+.theme-opt:hover{border-color:var(--pm)}
+.theme-opt:active{transform:scale(.97)}
+.theme-opt.act{background:var(--pb);border-color:var(--pm);color:var(--pl);box-shadow:0 4px 12px rgba(21,128,61,.18)}
+
+/* MODAL DIALOG KUSTOM */
+.modal-overlay{
+  position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.modal-box{
+  background:var(--c1);border:1px solid var(--bd);border-radius:16px;
+  padding:18px;max-width:400px;width:100%;box-shadow:0 16px 40px rgba(0,0,0,.3);
+}
+
+/* PEMBERITAHUAN MENGAMBANG */
+#toast{
+  position:fixed;bottom:18px;left:50%;transform:translate(-50%,24px) scale(.95);
+  background:#0f172a;color:#fff;padding:11px 18px;border-radius:99px;font-size:13px;font-weight:700;
+  opacity:0;pointer-events:none;z-index:999;box-shadow:0 10px 26px rgba(0,0,0,.28);
+  transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1);
+  max-width:92vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#toast.ok{background:#15803d}
+#toast.err{background:#dc2626}
+
+#incomingNotif{
+  position:fixed;top:74px;right:16px;z-index:950;width:330px;max-width:calc(100vw - 32px);
+  background:var(--c1);border:2px solid var(--pm);border-radius:15px;padding:13px;
+  box-shadow:0 14px 34px rgba(0,0,0,.25);
+  opacity:0;transform:translateY(-16px) scale(.96);pointer-events:none;
+  transition:opacity .35s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.22,1,.36,1);
+}
+#incomingNotif.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+</style>
+</head>
+<body>
+
+<!-- TEMPLATE LOGO LA TANSA GAS CENTER -->
+<template id="latansaLogoTpl">
+  <svg viewBox="0 0 240 240" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Logo La Tansa Gas Center">
+    <circle cx="120" cy="96" r="76" fill="none" stroke="#084c16" stroke-width="6.5"/>
+    <path d="M90 144 C64 114, 72 78, 108 58 C122 49, 128 36, 127 24 C144 42, 152 66, 141 85 C132 98, 111 104, 98 118 C89 128, 88 136, 90 144 Z" fill="#c81010"/>
+    <path d="M84 138 C64 112, 69 72, 104 54 C109 51, 113 49, 116 48 C93 66, 79 94, 83 124 C84 129, 84 134, 84 138 Z" fill="#138814"/>
+    <path d="M93 147 C89 125, 103 107, 130 97 C153 89, 169 72, 173 48 C184 74, 180 105, 157 119 C139 130, 112 131, 97 143 C95 145, 94 146, 93 147 Z" fill="#138814"/>
+    <path d="M96 151 C100 135, 119 126, 146 123 C166 121, 181 113, 187 99 C187 121, 175 140, 151 144 C131 148, 111 146, 99 151 Z" fill="#b8babc"/>
+    <path d="M98 155 C107 147, 120 148, 134 151 C146 153, 157 152, 165 148 C153 161, 126 164, 104 157 C101 156, 99 155, 98 155 Z" fill="#0b6e16"/>
+    <text x="120" y="205" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="33" letter-spacing="1.5" fill="#084c16">LA TANSA</text>
+    <line x1="26" y1="223" x2="54" y2="223" stroke="#084c16" stroke-width="2.5"/>
+    <text x="120" y="228" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="13.5" letter-spacing="3.5" fill="#4b5563">GAS CENTER</text>
+    <line x1="186" y1="223" x2="214" y2="223" stroke="#084c16" stroke-width="2.5"/>
+  </svg>
+</template>
+
+<!-- LAYAR PEMBUKA -->
+<div id="splashScreen">
+  <div class="splash-logo-wrap" id="splashLogoSlot"></div>
+  <h2 style="font-size:20px;font-weight:800;letter-spacing:.3px">Selamat Datang di La Tansa Gas Center</h2>
+  <p style="font-size:13.5px;opacity:.92;margin-top:5px;font-weight:600">Pondok Modern Darussalam Gontor</p>
+  <div class="splash-loader"><div class="splash-bar"></div></div>
+</div>
+
+<!-- MODAL UBAH KATA SANDI SISTEM -->
+<div id="sysPwModal" class="modal-overlay hide">
+  <div class="modal-box">
+    <div class="ctitle" id="sysPwModalTitle">Ubah Kata Sandi Sistem</div>
+    <div class="fg">
+      <label>Masukkan Kata Sandi Baru</label>
+      <input type="text" id="sysPwModalInput" placeholder="Ketik kata sandi baru...">
+    </div>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="btn btn-g" onclick="closeSysPwModal()">Batal</button>
+      <button type="button" class="btn btn-p" onclick="confirmSysPwModal()">Simpan Perubahan</button>
+    </div>
+  </div>
+</div>
+
+<!-- SPANDUK NOTIFIKASI PESANAN MASUK -->
+<div id="incomingNotif">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+    <span style="font-size:11.5px;font-weight:800;color:var(--pl)">🔔 PESANAN GAS MASUK</span>
+    <button type="button" onclick="closeIncomingNotif()" style="background:none;border:none;color:var(--m);font-weight:800;cursor:pointer">✕</button>
+  </div>
+  <div id="notifTitle" style="font-size:13.5px;font-weight:800"></div>
+  <div id="notifBody" style="font-size:12px;color:var(--m);margin-top:3px"></div>
+  <button type="button" class="btn-s" style="background:var(--pm);color:#fff;margin-top:8px;width:100%;justify-content:center" onclick="acknowledgeNotifBadge();closeIncomingNotif()">Lihat Daftar Pesanan</button>
+</div>
+
+<!-- PEMBERITAHUAN SINGKAT -->
+<div id="toast"></div>
+
+<!-- KEPALA HALAMAN UTAMA -->
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="brand-box">
+      <div class="hdr-logo" id="hdrLogoSlot"></div>
+      <div class="brand">
+        <h1>Selamat Datang di La Tansa Gas Center</h1>
+        <p>Pondok Modern Darussalam Gontor</p>
+      </div>
+    </div>
+    <div class="hdr-acts">
+      <div class="clock-chip">
+        <span id="gDateLabel">📅 -</span>
+        <span>•</span>
+        <span id="gClockLabel">00:00:00 Waktu Indonesia Barat</span>
+      </div>
+      <button type="button" id="btnQuickTheme" class="theme-quick-btn" onclick="toggleQuickTheme()" title="Ubah Mode Terang atau Mode Gelap">
+        <span id="quickThemeIcon">🌙</span> <span id="quickThemeText">Mode Gelap</span>
+      </button>
+      <button type="button" id="hdrNotifBadge" class="notif-chip hide" onclick="acknowledgeNotifBadge()">
+        🔔 <span id="hdrNotifCnt">0</span> Pesanan Baru
+      </button>
+      <button type="button" id="btnLogout" class="btn-out hide" onclick="doLogout()">Keluar</button>
+    </div>
+  </div>
+</header>
+
+<!-- SPANDUK AKUN AKTIF -->
+<div id="uBanner" class="ubanner hide">
+  <div class="ubanner-in">
+    <span id="uLabel">Pengguna Aktif: -</span>
+    <span id="uRoleBadge" class="ubadge">-</span>
+  </div>
+</div>
+
+<!-- ANTARMUKA MASUK SISTEM -->
+<div id="vLogin" class="wrap view-stage">
+  <div class="card">
+    <div class="login-brand-hero">
+      <div class="login-logo-card" id="loginLogoSlot"></div>
+      <div class="login-welcome-title">Selamat Datang di La Tansa Gas Center</div>
+      <div class="login-welcome-sub">Pondok Modern Darussalam Gontor</div>
+    </div>
+
+    <div class="ctitle">🔐 Masuk ke Sistem Distribusi Gas LPG</div>
+    <div class="fg">
+      <label>Pilih Peran Pengguna</label>
+      <div class="rgrid">
+        <div class="rcard sel" id="rc-buyer" onclick="setRole('buyer')">👤 Pembeli</div>
+        <div class="rcard" id="rc-courier" onclick="setRole('courier')">🚚 Petugas Distribusi</div>
+        <div class="rcard" id="rc-admin" onclick="setRole('admin')">⚙️ Administrator</div>
+      </div>
+    </div>
+
+    <div id="boxLoginForm" class="panel-anim">
+      <div id="grpBuyer" class="panel-anim">
+        <div class="fg">
+          <label>Cari Nama Akun (<span id="cntBuyer">0</span> tersedia)</label>
+          <input type="text" id="inSearch" placeholder="Ketik nama pembeli..." oninput="fillBuyers(this.value)">
+        </div>
+        <div class="fg">
+          <label>Pilih Akun Pembeli</label>
+          <select id="selBuyer"></select>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>Kata Sandi</label>
+        <input type="password" id="inPass" placeholder="Masukkan kata sandi..." onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+
+      <button type="button" class="btn btn-p" onclick="doLogin()">Masuk Sekarang</button>
+      <button type="button" id="btnShowReg" class="btn btn-g" style="margin-top:9px" onclick="showReg(true)">+ Daftar Akun Pembeli Baru</button>
+    </div>
+
+    <div id="boxRegForm" class="panel-anim hide">
+      <div class="info">Silakan membuat akun pembeli baru dengan nama lengkap dan kata sandi pilihan Anda sendiri.</div>
+      <div class="fg">
+        <label>Nama Lengkap, Instansi, atau Dapur</label>
+        <input type="text" id="inRegName" placeholder="Contoh: Ibu Ahmad atau Dapur Darussalam">
+      </div>
+      <div class="fg">
+        <label>Buat Kata Sandi Baru</label>
+        <input type="password" id="inRegPass" placeholder="Masukkan kata sandi pilihan Anda...">
+      </div>
+      <button type="button" class="btn btn-p" onclick="doReg()">Simpan dan Masuk</button>
+      <button type="button" class="btn btn-g" style="margin-top:8px" onclick="showReg(false)">← Kembali ke Halaman Masuk</button>
+    </div>
+  </div>
+</div>
+
+<!-- ANTARMUKA PEMBELI -->
+<div id="vBuyer" class="app-shell view-stage hide">
+  <div class="tabs">
+    <button type="button" class="tbtn act" id="btab-order" onclick="bTab('order')">🛒 Pemesanan Gas LPG</button>
+    <button type="button" class="tbtn" id="btab-hist" onclick="bTab('hist')">📋 Riwayat Pemesanan</button>
+    <button type="button" class="tbtn" id="btab-bon" onclick="bTab('bon')">💳 Catatan Piutang (<span id="bBonCnt">0</span>)</button>
+    <button type="button" class="tbtn" id="btab-set" onclick="bTab('set')">⚙️ Pengaturan dan Kata Sandi</button>
+  </div>
+
+  <div class="pc-main-col">
+    <!-- MENU 1: PEMESANAN GAS -->
+    <div id="bt-order" class="tab-pane">
+      <div id="orderWindowBanner"></div>
+      <div class="pc-grid-even">
+        <div class="card">
+          <div class="ctitle">1. Jadwal dan Zona Pengantaran</div>
+          <div class="fg">
+            <label>Pilih Tanggal Pengantaran</label>
+            <input type="date" id="bDeliveryDate" onchange="updateBuyerSelectedDateInfo()">
+            <div id="autoTargetDateBox" style="font-size:12px;font-weight:700;margin-top:6px;color:var(--pl)"></div>
+          </div>
+          <div class="fg">
+            <label>Pilih Zona Pengantaran</label>
+            <div class="lgrid" id="locGrid">
+              <button type="button" class="lbtn act" onclick="setLoc('Gontor 1',this)">📍 Gontor 1</button>
+              <button type="button" class="lbtn" onclick="setLoc('Gontor 2',this)">📍 Gontor 2</button>
+              <button type="button" class="lbtn" onclick="setLoc('Universitas Darussalam Gontor',this)">📍 Universitas Darussalam Gontor</button>
+              <button type="button" class="lbtn" onclick="setLoc('Luar Pondok',this)">📍 Luar Pondok</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="ctitle">2. Pilih Tabung dan Metode Pembayaran</div>
+          <div id="bProdList"></div>
+          <div id="bPayOptionsContainer"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 13px;background:var(--c2);border-radius:11px;margin-bottom:11px">
+            <span style="font-size:13px;font-weight:700">Total Tagihan:</span>
+            <strong id="bTotal" style="font-size:17px;color:var(--pl)">Rp 0</strong>
+          </div>
+          <button type="button" id="btnOrder" class="btn btn-p" onclick="sendOrder()">Kirim Pesanan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU 2: RIWAYAT PEMESANAN -->
+    <div id="bt-hist" class="tab-pane hide">
+      <div id="bOrdList"></div>
+    </div>
+
+    <!-- MENU 3: CATATAN PIUTANG -->
+    <div id="bt-bon" class="tab-pane hide">
+      <div class="card" style="border-inline-start:5px solid var(--d)">
+        <span style="font-size:12px;color:var(--m);font-weight:700">Total Piutang Aktif Anda:</span>
+        <strong id="bBonTotal" style="display:block;font-size:20px;color:var(--d);margin-top:3px">Rp 0</strong>
+      </div>
+      <div id="bBonList"></div>
+    </div>
+
+    <!-- MENU 4: PENGATURAN PEMBELI -->
+    <div id="bt-set" class="tab-pane hide">
+      <div class="pc-grid-even">
+        <div>
+          <div class="card">
+            <div class="ctitle">🎨 Pengaturan Mode Tampilan</div>
+            <div style="font-size:12.5px;color:var(--m);margin-bottom:8px">Pilihan mode tampilan disimpan sekali dan tetap konsisten di seluruh halaman:</div>
+            <div class="theme-grid">
+              <div class="theme-opt" id="bThemeLight" onclick="setGlobalTheme('light')">☀️ Mode Terang</div>
+              <div class="theme-opt" id="bThemeDark" onclick="setGlobalTheme('dark')">🌙 Mode Gelap</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="ctitle">📲 Notifikasi Sistem Telepon Seluler</div>
+            <div id="bNotifPermStatus" style="font-size:12px;font-weight:700;margin-bottom:10px;color:var(--pl)">Status: Memeriksa izin...</div>
+            <button type="button" class="btn btn-p" onclick="requestSystemNotification(true)">🔔 Aktifkan dan Uji Notifikasi Perangkat</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="ctitle">🔑 Ubah Kata Sandi Akun</div>
+          <div class="fg"><label>Kata Sandi Lama</label><input type="password" id="pwOld" placeholder="Masukkan kata sandi saat ini..."></div>
+          <div class="fg"><label>Kata Sandi Baru</label><input type="password" id="pwNew" placeholder="Masukkan kata sandi baru..."></div>
+          <button type="button" class="btn btn-p" onclick="chgPw()">Simpan Kata Sandi Baru</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ANTARMUKA PETUGAS DISTRIBUSI -->
+<div id="vCourier" class="app-shell view-stage hide">
+  <div class="tabs">
+    <button type="button" class="tbtn act" id="ctab-act" onclick="cTab('act')">Jadwal Pengantaran (<span id="cActCnt">0</span>)</button>
+    <button type="button" class="tbtn" id="ctab-done" onclick="cTab('done')">Selesai Diantar (<span id="cDoneCnt">0</span>)</button>
+    <button type="button" class="tbtn" id="ctab-set" onclick="cTab('set')">Pengaturan Tampilan</button>
+  </div>
+
+  <div class="pc-main-col">
+    <div id="ct-main" class="tab-pane">
+      <div class="info">🚚 <b>Panduan Petugas Distribusi:</b> Tetapkan status pembayaran aktual di lokasi pengantaran. Pada bagian <b>Selesai Diantar</b>, daftar dapat disaring berdasarkan bulan, tanggal, tempat, serta status pembayaran.</div>
+      <div id="cDoneFilterBox" class="filter-panel panel-anim hide">
+        <div class="filter-row">
+          <select id="cFilterMonth" onchange="renderCourier()"></select>
+          <select id="cFilterDay" onchange="renderCourier()"></select>
+          <select id="cFilterZone" onchange="renderCourier()">
+            <option value="">Semua Tempat</option>
+            <option value="Gontor 1">Gontor 1</option>
+            <option value="Gontor 2">Gontor 2</option>
+            <option value="Universitas Darussalam Gontor">Universitas Darussalam Gontor</option>
+            <option value="Luar Pondok">Luar Pondok</option>
+          </select>
+        </div>
+        <div class="filter-row-2">
+          <select id="cFilterPay" onchange="renderCourier()">
+            <option value="">Semua Status Pembayaran</option>
+            <option value="Lunas Tunai">Lunas Tunai</option>
+            <option value="Lunas Slip Administrasi">Lunas Slip Administrasi</option>
+            <option value="Piutang">Piutang</option>
+          </select>
+          <select id="cSortBy" onchange="renderCourier()">
+            <option value="DATE_ZONE_PAY">Urutkan: Tanggal → Tempat → Status</option>
+            <option value="ZONE_DATE_PAY">Urutkan: Tempat → Tanggal → Status</option>
+            <option value="PAY_DATE_ZONE">Urutkan: Status Pembayaran → Tanggal</option>
+          </select>
+        </div>
+      </div>
+      <div id="cOrdList"></div>
+    </div>
+
+    <div id="ct-set" class="tab-pane hide">
+      <div class="pc-grid-even">
+        <div class="card">
+          <div class="ctitle">🎨 Pengaturan Mode Tampilan</div>
+          <div style="font-size:12.5px;color:var(--m);margin-bottom:8px">Pilihan mode tampilan disimpan sekali dan tetap konsisten di seluruh halaman:</div>
+          <div class="theme-grid">
+            <div class="theme-opt" id="cThemeLight" onclick="setGlobalTheme('light')">☀️ Mode Terang</div>
+            <div class="theme-opt" id="cThemeDark" onclick="setGlobalTheme('dark')">🌙 Mode Gelap</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="ctitle">📲 Notifikasi Pesanan Masuk</div>
+          <div style="font-size:12.5px;color:var(--m);margin-bottom:10px">Notifikasi pesanan baru dari pembeli langsung masuk ke bilah notifikasi utama perangkat Anda:</div>
+          <div id="cNotifPermStatus" style="font-size:12px;font-weight:700;margin-bottom:10px;color:var(--pl)">Status: Memeriksa izin...</div>
+          <button type="button" class="btn btn-p" onclick="requestSystemNotification(true)">🔔 Aktifkan dan Uji Notifikasi Perangkat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ANTARMUKA ADMINISTRATOR -->
+<div id="vAdmin" class="app-shell view-stage hide">
+  <div class="tabs">
+    <button type="button" class="tbtn act" id="atab-ord" onclick="aTab('ord')">1. Pesanan dan Jadwal</button>
+    <button type="button" class="tbtn" id="atab-dir" onclick="aTab('dir')">2. Tanpa Pengantaran</button>
+    <button type="button" class="tbtn" id="atab-bon" onclick="aTab('bon')">3. Data Piutang</button>
+    <button type="button" class="tbtn" id="atab-recap" onclick="aTab('recap')">4. Rekapan dan Laporan</button>
+    <button type="button" class="tbtn" id="atab-stock" onclick="aTab('stock')">5. Persediaan dan Harga Modal</button>
+    <button type="button" class="tbtn" id="atab-pwdb" onclick="aTab('pwdb')">6. Basis Data Kata Sandi</button>
+    <button type="button" class="tbtn" id="atab-acc" onclick="aTab('acc')">7. Akun dan Pengaturan</button>
+  </div>
+
+  <div class="pc-main-col">
+    <div class="sgrid-5">
+      <div class="sbox"><span>Persediaan 5,5 kilogram</span><strong id="st5">0 Tabung</strong></div>
+      <div class="sbox"><span>Persediaan 12 kilogram</span><strong id="st12">0 Tabung</strong></div>
+      <div class="sbox"><span>Persediaan 50 kilogram</span><strong id="st50">0 Tabung</strong></div>
+      <div class="sbox"><span>Pesanan Dalam Proses</span><strong id="stOrd">0 Pesanan</strong></div>
+      <div class="sbox"><span>Total Piutang</span><strong id="stBon" style="color:var(--d)">Rp 0</strong></div>
+    </div>
+
+    <!-- MENU 1: PESANAN DAN JADWAL PENGIRIMAN -->
+    <div id="at-ord" class="tab-pane">
+      <div class="filter-panel">
+        <div class="search-compact">
+          <input type="text" id="fOrdSearch" placeholder="Cari nama, zona, atau status..." oninput="renderAdminOrders()">
+        </div>
+        <div class="filter-row">
+          <select id="fOrdDay" onchange="renderAdminOrders()"></select>
+          <select id="fOrdMonth" onchange="renderAdminOrders()"></select>
+          <select id="fOrdYear" onchange="renderAdminOrders()"></select>
+        </div>
+      </div>
+      <div id="aOrdList"></div>
+    </div>
+
+    <!-- MENU 2: PEMBELIAN LANGSUNG -->
+    <div id="at-dir" class="tab-pane hide">
+      <div class="pc-grid-even">
+        <div class="card"><div class="ctitle">Identitas Pembeli (Akun Opsional)</div>
+          <div class="info">Pemilihan akun bersifat <b>opsional</b>. Pilih akun terdaftar apabila ingin terhubung ke riwayat akun tersebut, atau pilih <b>Tanpa Akun</b> dan ketik nama pembeli secara langsung.</div>
+          <div class="search-compact">
+            <input type="text" id="aDirSearchAcc" placeholder="Saring akun terdaftar..." oninput="filterDirBuyerDropdown()">
+          </div>
+          <div class="fg"><label>Pilih Akun Pembeli (Opsional)</label><select id="aDirBuyer" onchange="onDirBuyerChange()"></select></div>
+          <div class="fg panel-anim" id="aDirManualNameWrap"><label>Nama Pembeli Umum atau Tanpa Akun</label><input type="text" id="aDirManualName" placeholder="Masukkan nama pembeli (misalnya: Tamu atau Wali Santri)..."></div>
+          <div class="fg"><label>Zona atau Kelompok Pencatatan</label>
+            <select id="aDirZoneSelect">
+              <option value="Gontor 1">Gontor 1</option>
+              <option value="Gontor 2">Gontor 2</option>
+              <option value="Universitas Darussalam Gontor">Universitas Darussalam Gontor</option>
+              <option value="Luar Pondok">Luar Pondok</option>
+            </select>
+          </div>
+          <div class="fg"><label>Keterangan Pengambilan</label><input type="text" id="aDirManualLoc" value="Pengambilan Langsung di Agen"></div>
+        </div>
+
+        <div class="card"><div class="ctitle">Rincian Tabung dan Status Pembayaran</div>
+          <div class="fg"><label>Tanggal Transaksi</label><input type="date" id="aDirDateInput"></div>
+          <div class="fg"><label id="lblA5">Jumlah LPG 5,5 kilogram</label><input type="number" id="aQ5" value="0" min="0" oninput="updDirPay()"></div>
+          <div class="fg"><label id="lblA12">Jumlah LPG 12 kilogram</label><input type="number" id="aQ12" value="0" min="0" oninput="updDirPay()"></div>
+          <div class="fg"><label id="lblA50">Jumlah LPG 50 kilogram</label><input type="number" id="aQ50" value="0" min="0" oninput="updDirPay()"></div>
+          <div class="fg"><label>Status Pembayaran (Slip Administrasi tidak berlaku untuk pembelian 5,5 kilogram)</label><select id="aDirPay"></select></div>
+          <button type="button" class="btn btn-p" onclick="saveDirOrder()">Simpan Transaksi Langsung</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU 3: DATA PIUTANG -->
+    <div id="at-bon" class="tab-pane hide">
+      <div class="filter-panel">
+        <div class="search-compact">
+          <input type="text" id="fBonSearch" placeholder="Cari nama pemilik piutang..." oninput="renderAdminBons()">
+        </div>
+        <div class="filter-row">
+          <select id="fBonDay" onchange="renderAdminBons()"></select>
+          <select id="fBonMonth" onchange="renderAdminBons()"></select>
+          <select id="fBonYear" onchange="renderAdminBons()"></select>
+        </div>
+      </div>
+      <div class="tabs" id="bonZoneFilterTabs" style="position:static;flex-direction:row;overflow-x:auto;padding:0;border:none;box-shadow:none;background:transparent">
+        <button type="button" class="tbtn act" style="width:auto" onclick="setBonZoneFilter('ALL',this)">Semua Zona</button>
+        <button type="button" class="tbtn" style="width:auto" onclick="setBonZoneFilter('Gontor 1',this)">Gontor 1</button>
+        <button type="button" class="tbtn" style="width:auto" onclick="setBonZoneFilter('Gontor 2',this)">Gontor 2</button>
+        <button type="button" class="tbtn" style="width:auto" onclick="setBonZoneFilter('Universitas Darussalam Gontor',this)">Universitas Darussalam Gontor</button>
+        <button type="button" class="tbtn" style="width:auto" onclick="setBonZoneFilter('Luar Pondok',this)">Luar Pondok</button>
+      </div>
+      <div id="aBonList"></div>
+    </div>
+
+    <!-- MENU 4: REKAPAN PENJUALAN DAN UNDUH LAPORAN -->
+    <div id="at-recap" class="tab-pane hide">
+      <div class="card">
+        <div class="ctitle">
+          <span>📊 Rekapan Omzet Kotor dan Laba Bersih (Dikurangi Harga Pokok Pembelian)</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn-s" style="background:#059669;color:#fff" onclick="exportRecapCsv('BERSIH')">📥 Unduh Laporan Laba Bersih</button>
+            <button type="button" class="btn-s" style="background:#1d4ed8;color:#fff" onclick="exportRecapCsv('KOTOR')">📥 Unduh Laporan Omzet Kotor</button>
+            <button type="button" class="btn-s" style="background:#0f172a;color:#fff" onclick="exportRecapCsv('LENGKAP')">📥 Unduh Laporan Lengkap</button>
+          </div>
+        </div>
+
+        <div class="tabs" style="margin-bottom:12px;position:static;flex-direction:row;overflow-x:auto;padding:0;border:none;box-shadow:none;background:transparent">
+          <button type="button" class="tbtn act" style="width:auto" id="rmode-DAILY" onclick="setRecapMode('DAILY')">Per Hari</button>
+          <button type="button" class="tbtn" style="width:auto" id="rmode-MONTHLY" onclick="setRecapMode('MONTHLY')">Per Bulan</button>
+          <button type="button" class="tbtn" style="width:auto" id="rmode-YEARLY" onclick="setRecapMode('YEARLY')">Per Tahun</button>
+          <button type="button" class="tbtn" style="width:auto" id="rmode-RANGE" onclick="setRecapMode('RANGE')">Rentang Tanggal</button>
+        </div>
+
+        <div id="recapRangeBox" class="filter-panel panel-anim hide" style="background:var(--c2);box-shadow:none">
+          <div style="font-size:12px;font-weight:800;color:var(--pl);margin-bottom:4px">📆 Pilih Rentang Tanggal:</div>
+          <div class="filter-row-2">
+            <div><label style="font-size:11px">Dari Tanggal</label><input type="date" id="recapFromDate" onchange="renderRecaps()"></div>
+            <div><label style="font-size:11px">Sampai Tanggal</label><input type="date" id="recapToDate" onchange="renderRecaps()"></div>
+          </div>
+        </div>
+
+        <div class="search-compact">
+          <input type="text" id="fRecapSearch" placeholder="Saring nama pembeli, zona, atau status..." oninput="renderRecaps()">
+        </div>
+
+        <div class="info" style="margin-bottom:10px">
+          💡 <b>Rumus Perhitungan:</b> <b>Omzet Kotor</b> adalah total harga jual transaksi; <b>Total Harga Pokok Pembelian</b> adalah jumlah tabung dikalikan harga modal per tabung; <b>Laba Bersih</b> adalah selisih antara Omzet Kotor dikurangi Total Harga Pokok Pembelian.
+        </div>
+
+        <div class="pc-grid-even" style="margin-top:8px">
+          <div class="sbox" style="border-inline-start:5px solid var(--pm)">
+            <span>✅ TOTAL LABA BERSIH (Omzet Kotor Dikurangi Harga Modal)</span>
+            <strong id="totBersihSummary" style="font-size:18px;color:var(--pl)">Rp 0</strong>
+            <div id="cntBersihSummary" style="font-size:11.5px;color:var(--m);margin-top:2px">Total Harga Pokok Pembelian: Rp 0</div>
+          </div>
+          <div class="sbox" style="border-inline-start:5px solid var(--bl)">
+            <span>📑 TOTAL OMZET KOTOR (Sebelum Dikurangi Harga Modal)</span>
+            <strong id="totKotorSummary" style="font-size:18px;color:var(--bl)">Rp 0</strong>
+            <div id="cntKotorSummary" style="font-size:11.5px;color:var(--m);margin-top:2px">0 Total Transaksi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pc-grid-even">
+        <div>
+          <div class="sec-heading"><span>✅ 1. REKAPAN LABA BERSIH</span><button type="button" class="btn-s" style="background:#059669;color:#fff" onclick="exportRecapCsv('BERSIH')">📥 Unduh Bersih</button></div>
+          <div id="recapBersihContainer"></div>
+        </div>
+        <div>
+          <div class="sec-heading"><span style="color:var(--bl)">📑 2. REKAPAN OMZET KOTOR</span><button type="button" class="btn-s" style="background:#1d4ed8;color:#fff" onclick="exportRecapCsv('KOTOR')">📥 Unduh Kotor</button></div>
+          <div id="recapKotorContainer"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:10px">
+        <div class="ctitle">📦 Rekapan Mutasi Persediaan Otomatis</div>
+        <div id="stockRecapSummary" style="margin-bottom:10px"></div>
+        <div id="stockGroupedContainer"></div>
+      </div>
+    </div>
+
+    <!-- MENU 5: PERSEDIAAN, HARGA JUAL, HARGA MODAL, DAN KEDATANGAN AGEN -->
+    <div id="at-stock" class="tab-pane hide">
+      <div class="pc-grid-even">
+        <div class="card"><div class="ctitle">Pengaturan Persediaan, Harga Jual, dan Harga Pokok Pembelian</div>
+          <div class="info" style="margin-bottom:12px">Atur <b>Harga Jual</b> dan <b>Harga Pokok Pembelian (Harga Modal)</b> per tabung untuk menghitung Laba Bersih secara otomatis pada bagian Rekapan.</div>
+          
+          <div class="sgrid" style="margin-bottom:8px">
+            <div class="fg"><label>Harga Jual LPG 5,5 kilogram (Rupiah)</label><input type="number" id="sP5"></div>
+            <div class="fg"><label>Harga Pokok Pembelian LPG 5,5 kilogram (Rupiah)</label><input type="number" id="sHpp5"></div>
+          </div>
+          <div class="fg"><label>Persediaan LPG 5,5 kilogram (Tabung)</label><input type="number" id="sS5"></div>
+
+          <div class="sgrid" style="margin-bottom:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--bd)">
+            <div class="fg"><label>Harga Jual LPG 12 kilogram (Rupiah)</label><input type="number" id="sP12"></div>
+            <div class="fg"><label>Harga Pokok Pembelian LPG 12 kilogram (Rupiah)</label><input type="number" id="sHpp12"></div>
+          </div>
+          <div class="fg"><label>Persediaan LPG 12 kilogram (Tabung)</label><input type="number" id="sS12"></div>
+
+          <div class="sgrid" style="margin-bottom:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--bd)">
+            <div class="fg"><label>Harga Jual LPG 50 kilogram (Rupiah)</label><input type="number" id="sP50"></div>
+            <div class="fg"><label>Harga Pokok Pembelian LPG 50 kilogram (Rupiah)</label><input type="number" id="sHpp50"></div>
+          </div>
+          <div class="fg"><label>Persediaan LPG 50 kilogram (Tabung)</label><input type="number" id="sS50"></div>
+
+          <button type="button" class="btn btn-p" onclick="saveSP()">Simpan Persediaan, Harga Jual, dan Harga Modal</button>
+        </div>
+
+        <div class="card">
+          <div class="ctitle">🚛 Pencatatan Hari Kedatangan Agen (Penambahan Persediaan)</div>
+          <div class="fg"><label>Tanggal Kedatangan Agen</label><input type="date" id="restockDate"></div>
+          <div class="fg"><label>Nama Agen atau Keterangan Pengiriman</label><input type="text" id="restockNote" placeholder="Contoh: Agen Perseroan Terbatas Pertamina atau Kiriman Pagi"></div>
+          <div class="fg"><label>Jumlah Masuk LPG 5,5 kilogram (Tabung)</label><input type="number" id="restockQ5" value="0" min="0"></div>
+          <div class="fg"><label>Jumlah Masuk LPG 12 kilogram (Tabung)</label><input type="number" id="restockQ12" value="0" min="0"></div>
+          <div class="fg"><label>Jumlah Masuk LPG 50 kilogram (Tabung)</label><input type="number" id="restockQ50" value="0" min="0"></div>
+          <button type="button" class="btn btn-p" onclick="saveAgentRestock()">Simpan Kedatangan Agen dan Tambah Persediaan</button>
+          
+          <div style="margin-top:14px;font-size:13px;font-weight:800;color:var(--pl)">Riwayat Kedatangan Agen:</div>
+          <div id="restockHistoryList" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU 6: BASIS DATA KATA SANDI -->
+    <div id="at-pwdb" class="tab-pane hide">
+      <div class="card">
+        <div class="ctitle">🔐 Basis Data Kata Sandi dan Sinkronisasi Akun</div>
+        <div class="info">Seluruh akun lama, akun baru yang didaftarkan pengguna dengan kata sandi pilihan sendiri, maupun akun yang diubah kata sandinya tercatat secara langsung di halaman ini.</div>
+        <div class="search-compact" style="max-width:340px">
+          <input type="text" id="fPwSearch" placeholder="Cari nama akun..." oninput="renderPwDatabase()">
+        </div>
+        <div id="pwDatabaseList"></div>
+      </div>
+    </div>
+
+    <!-- MENU 7: KELOLA AKUN, NOMOR WHATSAPP ADMINISTRATOR, OPERASIONAL, DAN PENGATURAN -->
+    <div id="at-acc" class="tab-pane hide">
+      <div class="pc-grid-even">
+        <div>
+          <div class="card">
+            <div class="ctitle">📞 Pengaturan Nomor Telepon Seluler WhatsApp Administrator</div>
+            <div class="info">Nomor telepon seluler ini terhubung secara otomatis pada tombol <b>Teruskan ke WhatsApp Administrator</b> di halaman riwayat pemesanan pembeli. Gunakan awalan kode negara <b>62</b> tanpa tanda tambah atau spasi (contoh: <b>6285731985421</b>).</div>
+            <div class="fg">
+              <label>Nomor Telepon Seluler WhatsApp Administrator Aktif</label>
+              <input type="tel" id="aAdminWaInput" placeholder="Contoh: 6285731985421">
+            </div>
+            <div style="font-size:12px;color:var(--m);margin-bottom:10px">Tautan aktif saat ini: <a id="aAdminWaPreviewLink" href="https://wa.me/6285731985421" target="_blank" style="color:var(--pl);font-weight:800">https://wa.me/6285731985421</a></div>
+            <button type="button" class="btn btn-p" onclick="saveAdminWaNumber()">Simpan Nomor Telepon Seluler Administrator</button>
+          </div>
+
+          <div class="card">
+            <div class="ctitle">🎨 Pengaturan Mode Tampilan Aplikasi</div>
+            <div style="font-size:12.5px;color:var(--m);margin-bottom:8px">Pilihan mode tampilan disimpan sekali dan tetap konsisten di seluruh halaman:</div>
+            <div class="theme-grid">
+              <div class="theme-opt" id="aThemeLight" onclick="setGlobalTheme('light')">☀️ Mode Terang</div>
+              <div class="theme-opt" id="aThemeDark" onclick="setGlobalTheme('dark')">🌙 Mode Gelap</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="ctitle">📲 Notifikasi Pesanan Masuk</div>
+            <div style="font-size:12.5px;color:var(--m);margin-bottom:10px">Notifikasi pesanan baru langsung masuk ke bilah notifikasi utama perangkat seluler Anda:</div>
+            <div id="aNotifPermStatus" style="font-size:12px;font-weight:700;margin-bottom:10px;color:var(--pl)">Status: Memeriksa izin...</div>
+            <button type="button" class="btn btn-p" onclick="requestSystemNotification(true)">🔔 Aktifkan dan Uji Notifikasi Perangkat</button>
+          </div>
+
+          <div class="card">
+            <div class="ctitle">🔒 Persetujuan dan Penutupan Pemesanan Besok</div>
+            <div id="tomorrowLockStatusBox" style="margin-bottom:10px"></div>
+            <div class="fg"><label>Alasan atau Keterangan Penutupan</label><input type="text" id="tomorrowCloseReason" placeholder="Contoh: Libur operasional atau Menunggu kedatangan agen"></div>
+            <button type="button" id="btnToggleTomorrow" class="btn btn-d" onclick="toggleTomorrowLock()">Tutup Pemesanan untuk Besok</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="card"><div class="ctitle">➕ Pendaftaran Akun Pembeli Baru</div>
+            <div class="fg"><label>Nama Akun Pembeli Baru</label><input type="text" id="aNewB" placeholder="Masukkan nama pembeli baru..."></div>
+            <div class="fg"><label>Kata Sandi Awal Akun</label><input type="text" id="aNewBPw" value="bismillah123" placeholder="Masukkan kata sandi..."></div>
+            <button type="button" class="btn btn-p" onclick="addBuyer()">Daftarkan Akun Pembeli</button>
+          </div>
+
+          <div class="card"><div class="ctitle">🔀 Pemindahan dan Penggabungan Akun</div>
+            <div class="info">Seluruh riwayat pemesanan dan piutang dari <b>Akun Asal</b> akan dipindahkan ke <b>Akun Tujuan</b>, kemudian akun asal akan dihapus.</div>
+            <div class="fg"><label>Akun Asal (Yang Akan Dipindahkan dan Dihapus)</label><select id="mergeSourceAcc"></select></div>
+            <div class="fg"><label>Akun Tujuan (Penerima Riwayat dan Piutang)</label><select id="mergeTargetAcc"></select></div>
+            <button type="button" class="btn btn-p" onclick="combineAccounts()">Gabungkan Akun Sekarang</button>
+          </div>
+
+          <div class="card"><div class="ctitle">🗑️ Penghapusan Akun Pembeli</div>
+            <div class="fg"><label>Pilih Akun Pembeli untuk Dihapus Permanen</label><select id="delTargetAcc"></select></div>
+            <button type="button" class="btn btn-d" onclick="deleteBuyerAccount()">Hapus Akun Pembeli</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* PEMASANGAN LOGO LA TANSA GAS CENTER */
+(function mountBrandLogos(){
+  var tpl=document.getElementById("latansaLogoTpl");
+  if(!tpl)return;
+  ["splashLogoSlot","hdrLogoSlot","loginLogoSlot"].forEach(function(slotId){
+    var slot=document.getElementById(slotId);
+    if(slot)slot.appendChild(tpl.content.cloneNode(true));
+  });
+})();
+
+var names=[
+  "Ibu Afiqiue","Ibu Agus Mulyana","Ibu Amal","Ibu Amal (2)","Ibu Anwar Bonyaman","Ibu Arvian","Ibu Atim","Ibu Badrun","Ibu Bambang","Ibu Ervan","Ibu Farid","Ibu Fauzi","Ibu Fawwaz","Ibu Firda","Ibu Hafidz","Ibu Hakam Baru","Ibu Hamid Fahmy","Ibu Hamim","Ibu Haryoto","Ibu Hasan Muttaqin","Ibu Hendri","Ibu Hidayat Universitas Darussalam Gontor","Ibu Husni","Ibu Husni Dzahabi","Ibu Imam Shobari (Baru)","Ibu Imam Sukadi","Ibu Iskarom","Ibu Ismail","Ibu Jarman","Ibu Jumhur","Ibu Kholid Universitas Darussalam Gontor","Ibu Muhammad Nur","Ibu Maghza Gontor 2","Ibu Mahbub","Ibu Masykur","Ibu Masyudi","Ibu Nasrudin","Ibu Nazeeh","Ibu Novan","Ibu Nur Syahid","Ibu Nurhadi","Ibu Rifat","Ibu Riza","Ibu Rizfi","Ibu Royyan","Ibu Sabar","Ibu Saiful Anwar","Ibu Saifullah","Ibu Setiawan","Ibu Sugeng","Ibu Suharto","Ibu Sujiat","Ibu Sunan","Ibu Sunanto Baru","Ibu Sunanto S","Ibu Suraji","Ibu Sutrisno","Ibu Suwarno","Ibu Suyoto","Ibu Syahruddin","Ibu Syamsudin","Ibu Syamsul Hadi Untung Universitas Darussalam Gontor","Ibu Syarif Abadi","Ibu Syujai","Ibu Taufiqurrohman","Ibu Umar","Ibu Visa","Ibu Zaky","Deva Ibu Emerald",
+  "Kafe Satelit","Kafe Qatar","Penatu","Dapur Umum","Gontor 2"
+];
+var ZONES=["Gontor 1","Gontor 2","Universitas Darussalam Gontor","Luar Pondok"];
+var MONTHS_ID=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+var DEFAULT_ADMIN_WA="6285731985421";
+var DEFAULT_PW="bismillah123";
+var GLOBAL_THEME_KEY="lt_gas_global_theme";
+
+var def={
+  prod:{
+    lpg5:{name:"LPG 5,5 kilogram (Bright Gas)",price:95000,hpp:85000,stock:50},
+    lpg12:{name:"LPG 12 kilogram",price:195000,hpp:175000,stock:40},
+    lpg50:{name:"LPG 50 kilogram",price:780000,hpp:720000,stock:15}
+  },
+  buyers:names.map(function(n,i){return{id:"b"+i,name:n,pass:DEFAULT_PW,pwStatus:"DEFAULT",pwUpdatedAt:"-"}}),
+  pw:{courier:DEFAULT_PW,admin:DEFAULT_PW},
+  orders:[],
+  stockLogs:[],
+  restocks:[],
+  settings:{
+    tomorrowClosed:false,
+    tomorrowCloseReason:"Pemesanan untuk jadwal besok ditutup sementara oleh Administrator.",
+    adminWa:DEFAULT_ADMIN_WA
+  }
+};
+
+var db;try{db=JSON.parse(localStorage.getItem("lt_gas_v19"))||def}catch(e){db=def}
+if(!db.prod)db.prod=def.prod;
+if(!db.prod.lpg5)db.prod.lpg5=def.prod.lpg5;
+if(!db.prod.lpg12)db.prod.lpg12=def.prod.lpg12;
+if(!db.prod.lpg50)db.prod.lpg50={name:"LPG 50 kilogram",price:780000,hpp:720000,stock:15};
+if(db.prod.lpg5.hpp==null)db.prod.lpg5.hpp=85000;
+if(db.prod.lpg12.hpp==null)db.prod.lpg12.hpp=175000;
+if(db.prod.lpg50.hpp==null)db.prod.lpg50.hpp=720000;
+if(!Array.isArray(db.buyers)||!db.buyers.length)db.buyers=def.buyers;
+if(!db.pw)db.pw=def.pw;
+if(!Array.isArray(db.orders))db.orders=[];
+if(!Array.isArray(db.stockLogs))db.stockLogs=[];
+if(!Array.isArray(db.restocks))db.restocks=[];
+if(!db.settings)db.settings={tomorrowClosed:false,tomorrowCloseReason:"Pemesanan untuk jadwal besok ditutup sementara oleh Administrator.",adminWa:DEFAULT_ADMIN_WA};
+if(!db.settings.adminWa)db.settings.adminWa=DEFAULT_ADMIN_WA;
+
+db.buyers.forEach(function(b){
+  if(!b.pwStatus)b.pwStatus=(b.pass===DEFAULT_PW)?"DEFAULT":"CUSTOM_USER";
+  if(!b.pwUpdatedAt)b.pwUpdatedAt="-";
+});
+
+function save(){try{localStorage.setItem("lt_gas_v19",JSON.stringify(db))}catch(e){}}
+
+var sess=null,role="buyer",loc="Gontor 1",cart={lpg5:0,lpg12:0},cmode="act",bonZoneFilter="ALL",recapMode="DAILY";
+var bPay5="Tunai",bPay12="Tunai";
+var unreadNotifCount=0;
+var swRegistration=null;
+var currentViewId="vLogin";
+var pendingSysRoleReset=null;
+
+/* NORMALISASI NOMOR TELEPON SELULER WHATSAPP ADMINISTRATOR */
+function normalizeWaNumber(raw){
+  var digits=String(raw||"").replace(/[^0-9]/g,"");
+  if(!digits)return DEFAULT_ADMIN_WA;
+  if(digits.indexOf("0")===0)digits="62"+digits.slice(1);
+  else if(digits.indexOf("8")===0)digits="62"+digits;
+  return digits;
+}
+
+function getActiveAdminWa(){
+  return normalizeWaNumber(db.settings && db.settings.adminWa ? db.settings.adminWa : DEFAULT_ADMIN_WA);
+}
+
+function saveAdminWaNumber(){
+  var inp=document.getElementById("aAdminWaInput");
+  var rawVal=inp?inp.value.trim():"";
+  var digits=rawVal.replace(/[^0-9]/g,"");
+  if(digits.length<9)return toast("Mohon masukkan nomor telepon seluler yang sah (minimal 9 angka).","err");
+  var normalized=normalizeWaNumber(digits);
+  db.settings.adminWa=normalized;
+  save();
+  if(inp)inp.value=normalized;
+  var prevLink=document.getElementById("aAdminWaPreviewLink");
+  if(prevLink){
+    prevLink.href="https://wa.me/"+normalized;
+    prevLink.textContent="https://wa.me/"+normalized;
+  }
+  toast("Nomor telepon seluler WhatsApp Administrator berhasil diperbarui menjadi "+normalized+".","ok");
+}
+
+/* ANIMASI PERPINDAHAN TAMPILAN DAN PANEL */
+function animateElementIn(el,enteringClass){
+  if(!el)return;
+  el.classList.remove("hide");
+  el.classList.add(enteringClass);
+  void el.offsetWidth;
+  requestAnimationFrame(function(){
+    el.classList.remove(enteringClass);
+  });
+}
+
+function switchStageView(nextViewId){
+  var allViews=["vLogin","vBuyer","vCourier","vAdmin"];
+  allViews.forEach(function(id){
+    var el=document.getElementById(id);
+    if(el && id!==nextViewId)el.classList.add("hide");
+  });
+  var target=document.getElementById(nextViewId);
+  if(target){
+    if(currentViewId!==nextViewId || target.classList.contains("hide")){
+      animateElementIn(target,"view-entering");
+    }else{
+      target.classList.remove("hide");
+    }
+  }
+  currentViewId=nextViewId;
+}
+
+function smoothShowPane(paneId){
+  var el=document.getElementById(paneId);
+  animateElementIn(el,"tab-entering");
+}
+
+/* NOTIFIKASI SISTEM PERANGKAT SELULER */
+function initSystemNotificationBridge(){
+  if("serviceWorker" in navigator){
+    try{
+      var swCode="self.addEventListener('notificationclick',function(e){e.notification.close();e.waitUntil(clients.matchAll({type:'window'}).then(function(list){if(list.length>0)return list[0].focus();if(clients.openWindow)return clients.openWindow('./');}));});";
+      var blob=new Blob([swCode],{type:"application/javascript"});
+      var swUrl=URL.createObjectURL(blob);
+      navigator.serviceWorker.register(swUrl).then(function(reg){
+        swRegistration=reg;
+      }).catch(function(){});
+    }catch(e){}
+  }
+  updateNotifPermissionLabels();
+}
+
+function updateNotifPermissionLabels(){
+  var statusText="Status Izin: ";
+  if(!("Notification" in window)){
+    statusText+="Peramban atau perangkat tidak mendukung notifikasi sistem.";
+  }else if(Notification.permission==="granted"){
+    statusText+="✅ AKTIF (Terhubung ke Pengaturan Perangkat Utama)";
+  }else if(Notification.permission==="denied"){
+    statusText+="⛔ DIBLOKIR (Silakan aktifkan melalui Pengaturan Perangkat lalu pilih Notifikasi)";
+  }else{
+    statusText+="⚠️ Belum Diizinkan (Tekan tombol di bawah untuk mengaktifkan)";
+  }
+  ["bNotifPermStatus","cNotifPermStatus","aNotifPermStatus"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.textContent=statusText;
+  });
+}
+
+function sendDeviceSystemNotification(title,bodyText,tagKey){
+  if(!("Notification" in window) || Notification.permission!=="granted")return;
+  var opts={
+    body:bodyText,
+    tag:tagKey||"latansa-gas-order",
+    renotify:true,
+    requireInteraction:true,
+    vibrate:[250,120,250,120,350]
+  };
+  if(swRegistration && swRegistration.showNotification){
+    swRegistration.showNotification(title,opts).catch(function(){
+      try{new Notification(title,opts);}catch(e){}
+    });
+  }else{
+    try{new Notification(title,opts);}catch(e){}
+  }
+}
+
+function requestSystemNotification(sendTest){
+  if(!("Notification" in window)){
+    return toast("Perangkat atau peramban ini tidak mendukung notifikasi sistem.","err");
+  }
+  Notification.requestPermission().then(function(perm){
+    updateNotifPermissionLabels();
+    if(perm==="granted"){
+      toast("Notifikasi perangkat utama aktif. Silakan periksa bilah notifikasi Anda.","ok");
+      if(sendTest){
+        sendDeviceSystemNotification(
+          "La Tansa Gas Center — Pondok Modern Darussalam Gontor",
+          "Pesanan baru akan langsung tampil pada bilah notifikasi perangkat Anda.",
+          "latansa-test"
+        );
+      }
+    }else if(perm==="denied"){
+      toast("Izin ditolak. Buka Pengaturan Perangkat lalu pilih Notifikasi untuk mengizinkan.","err");
+    }
+  }).catch(function(){});
+}
+
+/* MODE TAMPILAN GLOBAL TERANG DAN GELAP */
+function getSavedGlobalTheme(){
+  try{return localStorage.getItem(GLOBAL_THEME_KEY)||"light";}catch(e){return"light";}
+}
+
+function applyThemeVisuals(mode){
+  document.documentElement.setAttribute("data-theme",mode);
+  var qIcon=document.getElementById("quickThemeIcon");
+  var qText=document.getElementById("quickThemeText");
+  if(qIcon)qIcon.textContent=mode==="dark"?"☀️":"🌙";
+  if(qText)qText.textContent=mode==="dark"?"Mode Terang":"Mode Gelap";
+
+  ["bThemeLight","cThemeLight","aThemeLight"].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.classList.toggle("act",mode==="light");
+  });
+  ["bThemeDark","cThemeDark","aThemeDark"].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.classList.toggle("act",mode==="dark");
+  });
+}
+
+function applyTheme(t,animate){
+  var mode=(t==="dark")?"dark":"light";
+  if(!animate){
+    applyThemeVisuals(mode);
+    return;
+  }
+
+  document.documentElement.classList.add("theme-switching");
+  clearTimeout(window._themeSwitchTmr);
+  applyThemeVisuals(mode);
+
+  window._themeSwitchTmr=setTimeout(function(){
+    document.documentElement.classList.remove("theme-switching");
+  },480);
+}
+
+function setGlobalTheme(t){
+  var mode=(t==="dark")?"dark":"light";
+  var prev=getSavedGlobalTheme();
+  try{localStorage.setItem(GLOBAL_THEME_KEY,mode);}catch(e){}
+  applyTheme(mode,prev!==mode);
+  toast(mode==="dark"?"Mode Gelap telah diaktifkan di seluruh halaman.":"Mode Terang telah diaktifkan di seluruh halaman.","ok");
+}
+
+function toggleQuickTheme(){
+  var cur=getSavedGlobalTheme();
+  var next=cur==="light"?"dark":"light";
+  setGlobalTheme(next);
+}
+
+applyTheme(getSavedGlobalTheme(),false);
+
+window.addEventListener("DOMContentLoaded",function(){
+  applyTheme(getSavedGlobalTheme(),false);
+  initSystemNotificationBridge();
+  setTimeout(function(){
+    var sp=document.getElementById("splashScreen");
+    if(sp)sp.classList.add("splash-hide");
+  },1200);
+});
+
+function rp(n){return"Rupiah "+Number(n||0).toLocaleString("id-ID")}
+function toast(m,t){
+  var el=document.getElementById("toast");
+  el.textContent=m;
+  el.className=(t||"")+" show";
+  clearTimeout(window._tt);
+  window._tt=setTimeout(function(){el.classList.remove("show");},3200);
+}
+
+/* NOTIFIKASI PESANAN MASUK UNTUK ADMINISTRATOR DAN PETUGAS DISTRIBUSI */
+function playNotifChime(){
+  try{
+    var ctx=new (window.AudioContext||window.webkitAudioContext)();
+    var osc=ctx.createOscillator();
+    var gain=ctx.createGain();
+    osc.type="sine";
+    osc.frequency.setValueAtTime(587.33,ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880,ctx.currentTime+0.18);
+    gain.gain.setValueAtTime(0.14,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.45);
+    osc.connect(gain);gain.connect(ctx.destination);
+    osc.start();osc.stop(ctx.currentTime+0.48);
+  }catch(e){}
+}
+
+function triggerIncomingOrderNotification(ord){
+  var payload={
+    id:ord.id,
+    bname:ord.bname,
+    loc:ord.loc,
+    dLabel:ord.dLabel,
+    q5:ord.q5,
+    q12:ord.q12,
+    tot:ord.tot,
+    ts:Date.now()
+  };
+  try{
+    localStorage.setItem("lt_gas_last_notif",JSON.stringify(payload));
+    localStorage.setItem("lt_gas_unread_admin",String((parseInt(localStorage.getItem("lt_gas_unread_admin")||"0",10)||0)+1));
+    localStorage.setItem("lt_gas_unread_courier",String((parseInt(localStorage.getItem("lt_gas_unread_courier")||"0",10)||0)+1));
+  }catch(e){}
+
+  var items=[];
+  if(ord.q5)items.push(ord.q5+" tabung 5,5 kilogram");
+  if(ord.q12)items.push(ord.q12+" tabung 12 kilogram");
+  sendDeviceSystemNotification(
+    "🔔 Pesanan Gas Baru — La Tansa Gas Center Pondok Modern Darussalam Gontor",
+    ord.bname+" ("+ord.loc+"): "+items.join(", ")+" ("+rp(ord.tot||0)+") • "+ord.dLabel,
+    "ord-"+ord.id
+  );
+
+  if(sess && (sess.role==="admin" || sess.role==="courier")){
+    showIncomingNotifBanner(payload,false);
+  }
+}
+
+function showIncomingNotifBanner(ord,alsoSystem){
+  var box=document.getElementById("incomingNotif");
+  document.getElementById("notifTitle").textContent=ord.bname+" • "+ord.loc;
+  var items=[];
+  if(ord.q5)items.push(ord.q5+" tabung 5,5 kilogram");
+  if(ord.q12)items.push(ord.q12+" tabung 12 kilogram");
+  document.getElementById("notifBody").textContent=items.join(", ")+" ("+rp(ord.tot||0)+") • Jadwal: "+ord.dLabel;
+  box.classList.add("show");
+  playNotifChime();
+
+  if(alsoSystem!==false){
+    sendDeviceSystemNotification(
+      "🔔 Pesanan Gas Baru — La Tansa Gas Center Pondok Modern Darussalam Gontor",
+      ord.bname+" ("+ord.loc+"): "+items.join(", ")+" ("+rp(ord.tot||0)+") • "+ord.dLabel,
+      "ord-"+ord.id
+    );
+  }
+
+  syncRoleNotifBadge();
+  clearTimeout(window._notifTmr);
+  window._notifTmr=setTimeout(closeIncomingNotif,6500);
+}
+
+function syncRoleNotifBadge(){
+  var badge=document.getElementById("hdrNotifBadge");
+  if(!sess || (sess.role!=="admin" && sess.role!=="courier")){
+    badge.classList.add("hide");
+    return;
+  }
+  var key=sess.role==="admin"?"lt_gas_unread_admin":"lt_gas_unread_courier";
+  unreadNotifCount=parseInt(localStorage.getItem(key)||"0",10)||0;
+  if(unreadNotifCount>0){
+    badge.classList.remove("hide");
+    document.getElementById("hdrNotifCnt").textContent=unreadNotifCount;
+  }else{
+    badge.classList.add("hide");
+  }
+}
+
+function closeIncomingNotif(){
+  document.getElementById("incomingNotif").classList.remove("show");
+}
+
+function acknowledgeNotifBadge(){
+  if(sess && (sess.role==="admin" || sess.role==="courier")){
+    var key=sess.role==="admin"?"lt_gas_unread_admin":"lt_gas_unread_courier";
+    try{localStorage.setItem(key,"0");}catch(e){}
+  }
+  unreadNotifCount=0;
+  document.getElementById("hdrNotifBadge").classList.add("hide");
+  if(sess && sess.role==="admin")aTab("ord");
+  if(sess && sess.role==="courier")cTab("act");
+}
+
+window.addEventListener("storage",function(ev){
+  if(ev.key===GLOBAL_THEME_KEY && ev.newValue){
+    applyTheme(ev.newValue,true);
+  }
+  if(ev.key==="lt_gas_v19" && ev.newValue){
+    try{db=JSON.parse(ev.newValue);if(sess)render(false);}catch(e){}
+  }
+  if(ev.key==="lt_gas_last_notif" && ev.newValue){
+    try{
+      var nOrd=JSON.parse(ev.newValue);
+      if(sess && (sess.role==="admin" || sess.role==="courier")){
+        showIncomingNotifBanner(nOrd,true);
+      }
+    }catch(e){}
+  }
+});
+
+function nowStamp(){
+  var d=new Date();
+  return d.toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"})+" • "+d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+" Waktu Indonesia Barat";
+}
+
+function getDateObj(offsetDays){
+  var d=new Date();
+  d.setDate(d.getDate()+(offsetDays||0));
+  var y=d.getFullYear(),m=("0"+(d.getMonth()+1)).slice(-2),day=("0"+d.getDate()).slice(-2);
+  var iso=y+"-"+m+"-"+day;
+  var label=d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  return{iso:iso,label:label};
+}
+
+function formatIsoToLabel(isoStr){
+  if(!isoStr)return"-";
+  var parts=isoStr.split("-");
+  var d=new Date(parseInt(parts[0],10),parseInt(parts[1],10)-1,parseInt(parts[2],10));
+  return d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+
+function formatMonthKeyToLabel(ymStr){
+  if(!ymStr||ymStr.length<7)return ymStr;
+  var parts=ymStr.split("-");
+  var mIdx=parseInt(parts[1],10)-1;
+  return(MONTHS_ID[mIdx]||parts[1])+" "+parts[0];
+}
+
+function matchDateFilter(isoStr,dayVal,monthVal,yearVal){
+  if(!isoStr)return true;
+  var parts=isoStr.split("-");
+  if(yearVal&&parts[0]!==yearVal)return false;
+  if(monthVal&&parts[1]!==monthVal)return false;
+  if(dayVal&&parts[2]!==dayVal)return false;
+  return true;
+}
+
+function populateDateFilterDropdowns(prefix){
+  var dSel=document.getElementById(prefix+"Day");
+  var mSel=document.getElementById(prefix+"Month");
+  var ySel=document.getElementById(prefix+"Year");
+  if(!dSel||!mSel||!ySel)return;
+
+  var curD=dSel.value,curM=mSel.value,curY=ySel.value;
+  var dOpts='<option value="">Semua Tanggal</option>';
+  for(var i=1;i<=31;i++){
+    var dd=("0"+i).slice(-2);
+    dOpts+='<option value="'+dd+'">Tanggal '+dd+'</option>';
+  }
+  dSel.innerHTML=dOpts;
+
+  var mOpts='<option value="">Semua Bulan</option>';
+  MONTHS_ID.forEach(function(mn,idx){
+    var mm=("0"+(idx+1)).slice(-2);
+    mOpts+='<option value="'+mm+'">'+mn+'</option>';
+  });
+  mSel.innerHTML=mOpts;
+
+  var curYearNum=new Date().getFullYear();
+  var yOpts='<option value="">Semua Tahun</option>';
+  for(var y=curYearNum-1;y<=curYearNum+1;y++){
+    yOpts+='<option value="'+y+'">'+y+'</option>';
+  }
+  ySel.innerHTML=yOpts;
+
+  if(curD)dSel.value=curD;
+  if(curM)mSel.value=curM;
+  if(curY)ySel.value=curY;
+}
+
+function populateCourierFilterDropdowns(){
+  var dSel=document.getElementById("cFilterDay");
+  var mSel=document.getElementById("cFilterMonth");
+  if(!dSel||!mSel)return;
+  var curD=dSel.value,curM=mSel.value;
+
+  var dOpts='<option value="">Semua Tanggal</option>';
+  for(var i=1;i<=31;i++){
+    var dd=("0"+i).slice(-2);
+    dOpts+='<option value="'+dd+'">Tanggal '+dd+'</option>';
+  }
+  dSel.innerHTML=dOpts;
+
+  var mOpts='<option value="">Semua Bulan</option>';
+  MONTHS_ID.forEach(function(mn,idx){
+    var mm=("0"+(idx+1)).slice(-2);
+    mOpts+='<option value="'+mm+'">'+mn+'</option>';
+  });
+  mSel.innerHTML=mOpts;
+
+  if(curD)dSel.value=curD;
+  if(curM)mSel.value=curM;
+}
+
+function rolloverUndeliveredOrders(){
+  var today=getDateObj(0);
+  var changed=false;
+  db.orders.forEach(function(o){
+    if(o.st==="Menunggu Pengantaran" && o.dIso < today.iso){
+      if(!o.origDateLabel)o.origDateLabel=o.dLabel;
+      o.dIso=today.iso;
+      o.dLabel=today.label;
+      o.rolledOver=true;
+      changed=true;
+    }
+  });
+  if(changed)save();
+}
+
+function logStockMovement(type,note,d5,d12,d50,customIso,customLabel){
+  d50=d50||0;
+  if(d5===0&&d12===0&&d50===0)return;
+  var tObj=getDateObj(0);
+  db.stockLogs.unshift({
+    id:"CATATAN-"+Date.now().toString().slice(-6),
+    dIso:customIso||tObj.iso,
+    dLabel:customLabel||tObj.label,
+    time:new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+" Waktu Indonesia Barat",
+    type:type,
+    note:note,
+    d5:d5,d12:d12,d50:d50,
+    rem5:db.prod.lpg5.stock,
+    rem12:db.prod.lpg12.stock,
+    rem50:db.prod.lpg50.stock
+  });
+}
+
+function getOrderWindowStatus(){
+  var now=new Date();
+  var h=now.getHours();
+  if(h>=18){
+    if(db.settings.tomorrowClosed){
+      return{open:false,reasonType:"ADMIN_CLOSED",msg:db.settings.tomorrowCloseReason||"Pemesanan untuk jadwal besok ditutup oleh Administrator."};
+    }
+    var tmrw=getDateObj(1);
+    return{open:true,minIso:tmrw.iso,defaultObj:tmrw,tag:"Mulai Pengantaran Besok"};
+  }else if(h<12){
+    var today=getDateObj(0);
+    return{open:true,minIso:today.iso,defaultObj:today,tag:"Mulai Pengantaran Hari Ini"};
+  }else{
+    return{open:false,reasonType:"TIME_CLOSED",msg:"Batas pemesanan hari ini telah berakhir pada pukul 12.00 Waktu Indonesia Barat. Pemesanan untuk jadwal besok akan dibuka kembali pada pukul 18.00 Waktu Indonesia Barat."};
+  }
+}
+
+function getRelativeDayBadge(isoDate){
+  var todayIso=getDateObj(0).iso;
+  var tmrwIso=getDateObj(1).iso;
+  if(isoDate===todayIso)return{cls:"",tag:'<span class="date-tag tag-today">Hari Ini</span>'};
+  if(isoDate===tmrwIso)return{cls:"tomorrow",tag:'<span class="date-tag tag-tmrw">Besok</span>'};
+  return{cls:"",tag:'<span class="date-tag" style="background:#64748b;color:#fff">Terjadwal</span>'};
+}
+
+function renderDateHero(o){
+  var b=getRelativeDayBadge(o.dIso);
+  var ro=o.rolledOver?'<div class="rollover-badge">↪ Dilimpahkan dari jadwal sebelumnya ('+(o.origDateLabel||'')+')</div>':'';
+  var rs=o.rescheduledNote?'<div class="rollover-badge" style="background:var(--blb);color:var(--bl);border-color:var(--bl)">📅 '+o.rescheduledNote+'</div>':'';
+  return ro+rs+'<div class="date-hero '+b.cls+'"><span>📅 '+o.dLabel+'</span>'+b.tag+'</div>';
+}
+
+function updateGlobalClock(){
+  var now=new Date();
+  document.getElementById("gDateLabel").textContent="📅 "+now.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  document.getElementById("gClockLabel").textContent=now.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+" Waktu Indonesia Barat";
+}
+setInterval(updateGlobalClock,1000);
+updateGlobalClock();
+
+function fillBuyers(q){
+  q=(q||"").toLowerCase();
+  var sel=document.getElementById("selBuyer");
+  var prevVal=sel?sel.value:"";
+  var list=db.buyers.filter(function(b){return b.name.toLowerCase().indexOf(q)>-1});
+  document.getElementById("cntBuyer").textContent=list.length;
+  var opts=list.length?list.map(function(b){return'<option value="'+b.id+'">'+b.name+'</option>'}).join(""):'<option value="">-- Akun tidak ditemukan --</option>';
+  sel.innerHTML=opts;
+  if(prevVal && list.some(function(b){return b.id===prevVal}))sel.value=prevVal;
+}
+
+function setRole(r){
+  role=r;
+  ["buyer","courier","admin"].forEach(function(x){document.getElementById("rc-"+x).classList.toggle("sel",x===r)});
+  var grp=document.getElementById("grpBuyer");
+  if(r==="buyer"){
+    animateElementIn(grp,"panel-entering");
+  }else{
+    grp.classList.add("hide");
+  }
+  document.getElementById("btnShowReg").classList.toggle("hide",r!=="buyer");
+  showReg(false);
+  document.getElementById("inPass").value="";
+}
+
+function showReg(s){
+  var loginBox=document.getElementById("boxLoginForm");
+  var regBox=document.getElementById("boxRegForm");
+  if(s){
+    loginBox.classList.add("hide");
+    animateElementIn(regBox,"panel-entering");
+  }else{
+    regBox.classList.add("hide");
+    animateElementIn(loginBox,"panel-entering");
+  }
+}
+
+function doReg(){
+  var nm=document.getElementById("inRegName").value.trim();
+  var pw=document.getElementById("inRegPass").value.trim();
+  if(!nm)return toast("Mohon isi nama pembeli terlebih dahulu.","err");
+  if(!pw)return toast("Mohon isi kata sandi pilihan Anda.","err");
+  if(db.buyers.some(function(b){return b.name.toLowerCase()===nm.toLowerCase()}))return toast("Nama akun tersebut sudah terdaftar.","err");
+
+  var nb={
+    id:"b"+Date.now(),
+    name:nm,
+    pass:pw,
+    pwStatus:"CUSTOM_NEW",
+    pwUpdatedAt:nowStamp()
+  };
+  db.buyers.push(nb);
+  save();
+  sess={role:"buyer",id:nb.id,name:nb.name};
+  document.getElementById("inRegName").value="";
+  document.getElementById("inRegPass").value="";
+  render(true);
+  toast("Akun "+nb.name+" berhasil dibuat dan tersinkronisasi ke sistem.","ok");
+}
+
+function doLogin(){
+  rolloverUndeliveredOrders();
+  var pw=document.getElementById("inPass").value;
+  if(role==="buyer"){
+    var bid=document.getElementById("selBuyer").value;
+    var b=db.buyers.find(function(x){return x.id===bid});
+    if(!b||b.pass!==pw)return toast("Kata sandi akun pembeli tidak sesuai.","err");
+    sess={role:"buyer",id:b.id,name:b.name};
+  }else if(role==="courier"){
+    if(pw!==db.pw.courier)return toast("Kata sandi akun petugas distribusi tidak sesuai.","err");
+    sess={role:"courier",name:"Petugas Distribusi"};
+  }else{
+    if(pw!==db.pw.admin)return toast("Kata sandi akun administrator tidak sesuai.","err");
+    sess={role:"admin",name:"Administrator La Tansa Gas Center"};
+  }
+  document.getElementById("inPass").value="";
+  render(true);toast("Berhasil masuk sebagai "+sess.name+".","ok");
+}
+
+function doLogout(){
+  sess=null;cart={lpg5:0,lpg12:0};bPay5="Tunai";bPay12="Tunai";
+  unreadNotifCount=0;
+  document.getElementById("hdrNotifBadge").classList.add("hide");
+  applyTheme(getSavedGlobalTheme(),false);
+  render(true);
+}
+
+function render(animateStage){
+  rolloverUndeliveredOrders();
+  applyTheme(getSavedGlobalTheme(),false);
+  updateNotifPermissionLabels();
+  document.getElementById("btnLogout").classList.toggle("hide",!sess);
+  document.getElementById("uBanner").classList.toggle("hide",!sess);
+
+  if(!sess){
+    if(animateStage!==false)switchStageView("vLogin");
+    fillBuyers(document.getElementById("inSearch").value||"");
+    return;
+  }
+
+  document.getElementById("uLabel").textContent="Pengguna Aktif: "+sess.name;
+  document.getElementById("uRoleBadge").textContent=
+    sess.role==="buyer"?"Pembeli":(sess.role==="courier"?"Petugas Distribusi":"Administrator");
+
+  syncRoleNotifBadge();
+
+  if(sess.role==="buyer"){
+    if(animateStage!==false)switchStageView("vBuyer");
+    renderBuyer();
+  }else if(sess.role==="courier"){
+    if(animateStage!==false)switchStageView("vCourier");
+    renderCourier();
+  }else if(sess.role==="admin"){
+    if(animateStage!==false)switchStageView("vAdmin");
+    renderAdmin();
+  }
+}
+
+// --- PEMBELI ---
+function bTab(t){
+  ["order","hist","bon","set"].forEach(function(k){
+    document.getElementById("bt-"+k).classList.add("hide");
+    document.getElementById("btab-"+k).classList.toggle("act",k===t);
+  });
+  smoothShowPane("bt-"+t);
+  if(t==="set")updateNotifPermissionLabels();
+}
+
+function setLoc(l,el){
+  loc=l;
+  document.querySelectorAll("#locGrid .lbtn").forEach(function(x){x.classList.remove("act")});
+  el.classList.add("act");
+}
+
+function stkPill(s){
+  if(s<=0)return'<span class="pill semp">⛔ Persediaan Habis (0 Tabung)</span>';
+  if(s<=10)return'<span class="pill slow">⚠️ Persediaan Menipis: Tersisa '+s+' Tabung</span>';
+  return'<span class="pill sok">✅ Tersedia: '+s+' Tabung</span>';
+}
+
+function chgQty(k,d){
+  var nv=cart[k]+d;
+  if(nv>=0&&nv<=db.prod[k].stock){cart[k]=nv;renderBuyer()}
+}
+
+function updateBuyerSelectedDateInfo(){
+  var dateInput=document.getElementById("bDeliveryDate");
+  var box=document.getElementById("autoTargetDateBox");
+  var win=getOrderWindowStatus();
+  if(!win.open){
+    box.innerHTML='<span style="color:var(--d)">Pemesanan ditutup sementara</span>';
+    return;
+  }
+  if(!dateInput.value)dateInput.value=win.defaultObj.iso;
+  var lbl=formatIsoToLabel(dateInput.value);
+  var todayIso=getDateObj(0).iso,tmrwIso=getDateObj(1).iso;
+  var badge=dateInput.value===todayIso?"Hari Ini":(dateInput.value===tmrwIso?"Besok":"Jadwal Terpilih");
+  box.innerHTML='📅 '+lbl+' <span style="font-size:11px;background:var(--pm);color:#fff;padding:3px 8px;border-radius:6px;margin-inline-start:6px">'+badge+'</span>';
+}
+
+function renderBuyerPaymentSelectors(){
+  var box=document.getElementById("bPayOptionsContainer");
+  var q5=cart.lpg5,q12=cart.lpg12;
+
+  if(q5===0 && q12===0){
+    box.innerHTML='<div style="font-size:12.5px;color:var(--m);padding:10px;background:var(--c2);border-radius:10px;border:1px dashed var(--bd);margin-bottom:12px">Pilih jumlah tabung LPG untuk menentukan metode pembayaran.</div>';
+    return;
+  }
+
+  var html="";
+  if(q5>0){
+    html+='<div class="pay-split-box for5">'+
+      '<label style="color:var(--g);margin-bottom:6px">🟠 Pembayaran LPG 5,5 kilogram ('+q5+' Tabung — '+rp(q5*db.prod.lpg5.price)+')</label>'+
+      '<select id="selPay5" onchange="bPay5=this.value">'+
+        '<option value="Tunai" '+(bPay5==="Tunai"?"selected":"")+'>Tunai</option>'+
+        '<option value="Piutang" '+(bPay5==="Piutang"?"selected":"")+'>Piutang</option>'+
+      '</select></div>';
+  }
+  if(q12>0){
+    html+='<div class="pay-split-box for12">'+
+      '<label style="color:var(--bl);margin-bottom:6px">🔵 Pembayaran LPG 12 kilogram ('+q12+' Tabung — '+rp(q12*db.prod.lpg12.price)+')</label>'+
+      '<select id="selPay12" onchange="bPay12=this.value">'+
+        '<option value="Tunai" '+(bPay12==="Tunai"?"selected":"")+'>Tunai</option>'+
+        '<option value="Piutang" '+(bPay12==="Piutang"?"selected":"")+'>Piutang</option>'+
+        '<option value="Slip Administrasi" '+(bPay12==="Slip Administrasi"?"selected":"")+'>Slip Administrasi</option>'+
+      '</select></div>';
+  }
+  box.innerHTML=html;
+}
+
+function buildWaOrderUrl(o){
+  var activeWa=getActiveAdminWa();
+  var text="Assalamu'alaikum Administrator La Tansa Gas Center Pondok Modern Darussalam Gontor,%0A%0ASaya ingin meneruskan rincian pesanan gas LPG:%0A"
+    +"• Nama: "+encodeURIComponent(o.bname)+"%0A"
+    +"• Tanggal Pengantaran: "+encodeURIComponent(o.dLabel)+"%0A"
+    +"• Zona: "+encodeURIComponent(o.loc)+"%0A"
+    +(o.q5?"• LPG 5,5 kilogram: "+o.q5+" tabung%0A":"")
+    +(o.q12?"• LPG 12 kilogram: "+o.q12+" tabung%0A":"")
+    +(o.q50?"• LPG 50 kilogram: "+o.q50+" tabung%0A":"")
+    +"• Permintaan Pembayaran: "+encodeURIComponent(o.rpay)+"%0A"
+    +"• Total Tagihan: "+encodeURIComponent(rp(o.tot));
+  return"https://wa.me/"+activeWa+"?text="+text;
+}
+
+function renderBuyer(){
+  var win=getOrderWindowStatus();
+  var bannerEl=document.getElementById("orderWindowBanner");
+  var dateInput=document.getElementById("bDeliveryDate");
+
+  if(win.open){
+    bannerEl.innerHTML='<div class="info">🕒 <b>Jam Layanan Pemesanan:</b> Dibuka pukul <b>18.00 Waktu Indonesia Barat</b> (hari sebelumnya) sampai dengan pukul <b>12.00 Waktu Indonesia Barat</b> (hari pengantaran).</div>';
+    dateInput.disabled=false;
+    dateInput.min=win.minIso;
+    if(!dateInput.value || dateInput.value<win.minIso)dateInput.value=win.defaultObj.iso;
+  }else{
+    bannerEl.innerHTML='<div class="warn-closed">⛔ <b>Layanan Pemesanan Ditutup:</b> '+win.msg+'</div>';
+    dateInput.disabled=true;
+  }
+  updateBuyerSelectedDateInfo();
+
+  var p5=db.prod.lpg5,p12=db.prod.lpg12;
+  if(cart.lpg5>p5.stock)cart.lpg5=p5.stock;
+  if(cart.lpg12>p12.stock)cart.lpg12=p12.stock;
+
+  document.getElementById("bProdList").innerHTML=["lpg5","lpg12"].map(function(k){
+    var p=db.prod[k],q=cart[k];
+    return'<div class="prow"><div><h4 style="font-size:14px;font-weight:800">'+p.name+'</h4><p style="font-size:12.5px;color:var(--m);margin-top:2px">'+rp(p.price)+' per tabung</p>'+stkPill(p.stock)+'</div>'+
+      '<div class="qbox"><button type="button" class="qbtn" onclick="chgQty(\''+k+'\',-1)" '+(!win.open||q<=0?"disabled":"")+'>-</button>'+
+      '<strong style="min-width:24px;text-align:center;font-size:15px">'+q+'</strong>'+
+      '<button type="button" class="qbtn" onclick="chgQty(\''+k+'\',1)" '+(!win.open||p.stock<=0||q>=p.stock?"disabled":"")+'>+</button></div></div>';
+  }).join("");
+
+  renderBuyerPaymentSelectors();
+  document.getElementById("bTotal").textContent=rp(cart.lpg5*p5.price+cart.lpg12*p12.price);
+
+  var btnOrd=document.getElementById("btnOrder");
+  if(!win.open){
+    btnOrd.disabled=true;
+    btnOrd.textContent="Layanan Pemesanan Ditutup";
+  }else if(p5.stock<=0&&p12.stock<=0){
+    btnOrd.disabled=true;
+    btnOrd.textContent="Persediaan Tabung Habis";
+  }else{
+    btnOrd.disabled=false;
+    btnOrd.textContent="Kirim Pesanan";
+  }
+
+  var my=db.orders.filter(function(o){return o.bid===sess.id});
+  var bons=my.filter(function(o){return o.fpay==="Piutang" || (o.bonAmt||0)>0});
+  document.getElementById("bBonCnt").textContent=bons.length;
+  document.getElementById("bBonTotal").textContent=rp(bons.reduce(function(a,b){return a+(b.bonAmt!=null?b.bonAmt:b.tot)},0));
+
+  document.getElementById("bOrdList").innerHTML=my.length?my.map(function(o){
+    var actionHtml='<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px">';
+    actionHtml+='<a href="'+buildWaOrderUrl(o)+'" target="_blank" class="btn-s" style="background:#16a34a;color:#fff">💬 Teruskan ke WhatsApp Administrator</a>';
+    if(o.st==="Menunggu Pengantaran"){
+      actionHtml+='<button type="button" class="btn-s" onclick="canOrd(\''+o.id+'\')" style="background:var(--db);color:var(--d)">✕ Batalkan Pesanan</button>';
+    }
+    actionHtml+='</div>';
+
+    return'<div class="oitem '+((o.fpay==="Piutang"||(o.bonAmt||0)>0)?"bon":"")+' '+(o.st==="Dibatalkan"?"can":"")+'">'+
+      renderDateHero(o)+
+      '<div style="display:flex;justify-content:space-between;align-items:center"><strong>Zona: '+o.loc+'</strong><span style="font-size:11px;font-weight:800;padding:3px 9px;border-radius:6px;background:var(--c2);border:1px solid var(--bd)">'+o.fpay+'</span></div>'+
+      '<div class="odet">'+(o.q5?"• LPG 5,5 kilogram: <b>"+o.q5+" tabung</b>"+(o.pay5?" ("+o.pay5+")":"")+"<br>":"")+(o.q12?"• LPG 12 kilogram: <b>"+o.q12+" tabung</b>"+(o.pay12?" ("+o.pay12+")":"")+"<br>":"")+(o.q50?"• LPG 50 kilogram: <b>"+o.q50+" tabung</b><br>":"")+
+      'Permintaan Pembayaran: <b>'+o.rpay+'</b> • Jalur: '+o.ch+'<br>Total Tagihan: <b>'+rp(o.tot)+'</b></div>'+actionHtml+'</div>';
+  }).join(""):'<div class="card" style="text-align:center;color:var(--m)">Belum terdapat riwayat pemesanan.</div>';
+
+  document.getElementById("bBonList").innerHTML=bons.length?bons.map(function(o){
+    var bAmt=(o.bonAmt!=null?o.bonAmt:o.tot);
+    return'<div class="oitem bon">'+renderDateHero(o)+
+      '<strong>Zona: '+o.loc+' ('+o.ch+')</strong><div class="odet">'+
+      (o.q5?"• LPG 5,5 kilogram: <b>"+o.q5+" tabung</b>"+(o.pay5?" ("+o.pay5+")":"")+"<br>":"")+(o.q12?"• LPG 12 kilogram: <b>"+o.q12+" tabung</b>"+(o.pay12?" ("+o.pay12+")":"")+"<br>":"")+(o.q50?"• LPG 50 kilogram: <b>"+o.q50+" tabung</b><br>":"")+
+      'Nominal Piutang: <b style="color:var(--d)">'+rp(bAmt)+'</b></div></div>';
+  }).join(""):'<div class="card" style="text-align:center;color:var(--m)">Tidak terdapat catatan piutang aktif.</div>';
+}
+
+function canOrd(id){
+  var o=db.orders.find(function(x){return x.id===id});
+  if(o&&o.st==="Menunggu Pengantaran"){
+    o.st="Dibatalkan";o.fpay="Dibatalkan";o.bonAmt=0;
+    db.prod.lpg5.stock+=o.q5;db.prod.lpg12.stock+=o.q12;
+    logStockMovement("Pembatalan Pesanan","Pembatalan oleh "+o.bname+" ("+o.id+")",o.q5,o.q12,0,o.dIso,o.dLabel);
+    save();renderBuyer();toast("Pesanan berhasil dibatalkan dan persediaan dikembalikan.","ok");
+  }
+}
+
+function sendOrder(){
+  var win=getOrderWindowStatus();
+  if(!win.open)return toast(win.msg,"err");
+  if(!cart.lpg5&&!cart.lpg12)return toast("Mohon pilih minimal 1 tabung LPG.","err");
+
+  var selDateIso=document.getElementById("bDeliveryDate").value;
+  if(!selDateIso || selDateIso<win.minIso)return toast("Mohon pilih tanggal pengantaran yang sah.","err");
+  var selDateLabel=formatIsoToLabel(selDateIso);
+
+  var p5Choice=cart.lpg5>0?(document.getElementById("selPay5")?document.getElementById("selPay5").value:bPay5):null;
+  var p12Choice=cart.lpg12>0?(document.getElementById("selPay12")?document.getElementById("selPay12").value:bPay12):null;
+
+  var rpaySummary="";
+  if(cart.lpg5>0 && cart.lpg12>0){
+    rpaySummary=(p5Choice===p12Choice)?p5Choice:("5,5 kilogram: "+p5Choice+" | 12 kilogram: "+p12Choice);
+  }else if(cart.lpg5>0){
+    rpaySummary=p5Choice;
+  }else{
+    rpaySummary=p12Choice;
+  }
+
+  var tot5=cart.lpg5*db.prod.lpg5.price;
+  var tot12=cart.lpg12*db.prod.lpg12.price;
+  var hppTotal=(cart.lpg5*(db.prod.lpg5.hpp||0))+(cart.lpg12*(db.prod.lpg12.hpp||0));
+  var initialBonAmt=(p5Choice==="Piutang"?tot5:0)+(p12Choice==="Piutang"?tot12:0);
+
+  db.prod.lpg5.stock-=cart.lpg5;db.prod.lpg12.stock-=cart.lpg12;
+  var newOrd={
+    id:"PESANAN-"+Date.now().toString().slice(-6),
+    bid:sess.id,bname:sess.name,loc:loc,bonZone:loc,
+    dIso:selDateIso,dLabel:selDateLabel,
+    q5:cart.lpg5,q12:cart.lpg12,q50:0,
+    pay5:p5Choice,pay12:p12Choice,
+    tot:tot5+tot12,
+    hppTot:hppTotal,
+    bonAmt:initialBonAmt,
+    rpay:rpaySummary,
+    fpay:"Menunggu Konfirmasi Petugas",st:"Menunggu Pengantaran",ch:"Pengantaran Petugas Distribusi",
+    at:new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+" Waktu Indonesia Barat"
+  };
+  db.orders.unshift(newOrd);
+  logStockMovement("Penjualan Distribusi","Pesanan "+sess.name+" ("+loc+" • "+selDateLabel+")",-cart.lpg5,-cart.lpg12,0,selDateIso,selDateLabel);
+  save();
+  triggerIncomingOrderNotification(newOrd);
+  cart={lpg5:0,lpg12:0};bPay5="Tunai";bPay12="Tunai";renderBuyer();bTab("hist");
+  toast("Pesanan berhasil dikirim dan notifikasi diteruskan ke perangkat Administrator serta Petugas Distribusi.","ok");
+}
+
+function chgPw(){
+  var b=db.buyers.find(function(x){return x.id===sess.id});
+  var op=document.getElementById("pwOld").value,np=document.getElementById("pwNew").value.trim();
+  if(!b||b.pass!==op)return toast("Kata sandi lama tidak sesuai.","err");
+  if(!np)return toast("Mohon masukkan kata sandi baru.","err");
+  b.pass=np;
+  b.pwStatus="CHANGED_BY_USER";
+  b.pwUpdatedAt=nowStamp();
+  save();document.getElementById("pwOld").value="";document.getElementById("pwNew").value="";
+  toast("Kata sandi berhasil diperbarui.","ok");
+}
+
+// --- PETUGAS DISTRIBUSI ---
+function cTab(m){
+  cmode=m;
+  ["act","done","set"].forEach(function(k){
+    document.getElementById("ctab-"+k).classList.toggle("act",k===m);
+  });
+  document.getElementById("ct-main").classList.add("hide");
+  document.getElementById("ct-set").classList.add("hide");
+  if(m==="set"){
+    smoothShowPane("ct-set");
+    updateNotifPermissionLabels();
+  }else{
+    smoothShowPane("ct-main");
+    var fBox=document.getElementById("cDoneFilterBox");
+    if(m==="done"){
+      animateElementIn(fBox,"panel-entering");
+    }else{
+      fBox.classList.add("hide");
+    }
+    renderCourier();
+  }
+}
+
+function renderCourier(){
+  populateCourierFilterDropdowns();
+  var all=db.orders.filter(function(o){return o.ch==="Pengantaran Petugas Distribusi"&&o.st!=="Dibatalkan"});
+  var act=all.filter(function(o){return o.st==="Menunggu Pengantaran"});
+  var don=all.filter(function(o){return o.st==="Selesai"});
+  document.getElementById("cActCnt").textContent=act.length;
+  document.getElementById("cDoneCnt").textContent=don.length;
+
+  var list=cmode==="act"?act:don;
+
+  if(cmode==="done"){
+    var mVal=document.getElementById("cFilterMonth").value;
+    var dVal=document.getElementById("cFilterDay").value;
+    var zVal=document.getElementById("cFilterZone").value;
+    var pVal=document.getElementById("cFilterPay").value;
+    var sortBy=document.getElementById("cSortBy").value;
+
+    list=list.filter(function(o){
+      if(!matchDateFilter(o.dIso,dVal,mVal,""))return false;
+      if(zVal && o.loc!==zVal)return false;
+      if(pVal && o.fpay!==pVal)return false;
+      return true;
+    });
+
+    list=list.slice().sort(function(a,b){
+      if(sortBy==="ZONE_DATE_PAY"){
+        return a.loc.localeCompare(b.loc) || b.dIso.localeCompare(a.dIso) || a.fpay.localeCompare(b.fpay);
+      }else if(sortBy==="PAY_DATE_ZONE"){
+        return a.fpay.localeCompare(b.fpay) || b.dIso.localeCompare(a.dIso) || a.loc.localeCompare(b.loc);
+      }else{
+        return b.dIso.localeCompare(a.dIso) || a.loc.localeCompare(b.loc) || a.fpay.localeCompare(b.fpay);
+      }
+    });
+  }
+
+  document.getElementById("cOrdList").innerHTML=list.length?list.map(function(o){
+    var canSlip=(o.q5===0 && o.q12>0);
+    var btns=o.st==="Menunggu Pengantaran"
+      ?'<div style="font-size:11.5px;font-weight:700;color:var(--m);margin-top:9px">Penetapan Pembayaran di Lokasi:</div><div style="display:flex;gap:7px;margin-top:6px;flex-wrap:wrap">'+
+        '<button type="button" class="btn-s" onclick="cSet(\''+o.id+'\',\'Lunas Tunai\')" style="background:var(--pm);color:#fff;flex:1">✓ Lunas Tunai</button>'+
+        (canSlip?'<button type="button" class="btn-s" onclick="cSet(\''+o.id+'\',\'Lunas Slip Administrasi\')" style="background:var(--bl);color:#fff;flex:1">✓ Lunas Slip Administrasi</button>':'')+
+        '<button type="button" class="btn-s" onclick="cSet(\''+o.id+'\',\'Piutang\')" style="background:var(--d);color:#fff;flex:1">! Catat Piutang</button></div>'
+      :"";
+    return'<div class="oitem '+(o.fpay==="Piutang"?"bon":"")+'">'+renderDateHero(o)+
+      '<div style="display:flex;justify-content:space-between;align-items:center"><strong>'+o.bname+' • 📍 '+o.loc+'</strong><span style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;background:var(--c2);border:1px solid var(--bd)">'+o.fpay+'</span></div>'+
+      '<div class="odet">'+
+      (o.q5?"• LPG 5,5 kilogram: <b>"+o.q5+" tabung</b>"+(o.pay5?" ("+o.pay5+")":"")+"<br>":"")+(o.q12?"• LPG 12 kilogram: <b>"+o.q12+" tabung</b>"+(o.pay12?" ("+o.pay12+")":"")+"<br>":"")+
+      'Permintaan Pembeli: <b>'+o.rpay+'</b> • Total: <b>'+rp(o.tot)+'</b><br>Status Akhir: <b>'+o.fpay+'</b></div>'+btns+'</div>';
+  }).join(""):'<div class="card" style="text-align:center;color:var(--m)">Tidak terdapat daftar pengantaran pada kategori atau penyaringan ini.</div>';
+}
+
+function cSet(id,v){
+  var o=db.orders.find(function(x){return x.id===id});
+  if(o){
+    o.st="Selesai";
+    o.fpay=v;
+    o.bonAmt=(v==="Piutang")?o.tot:0;
+    save();renderCourier();toast("Status pengantaran diperbarui menjadi "+v+".","ok");
+  }
+}
+
+// --- ADMINISTRATOR ---
+function aTab(t){
+  ["ord","dir","bon","recap","stock","pwdb","acc"].forEach(function(k){
+    document.getElementById("at-"+k).classList.add("hide");
+    document.getElementById("atab-"+k).classList.toggle("act",k===t);
+  });
+  smoothShowPane("at-"+t);
+  if(t==="ord")renderAdminOrders();
+  if(t==="bon")renderAdminBons();
+  if(t==="recap")renderRecaps();
+  if(t==="pwdb")renderPwDatabase();
+  if(t==="acc")updateNotifPermissionLabels();
+}
+
+function setBonZoneFilter(z,el){
+  bonZoneFilter=z;
+  document.querySelectorAll("#bonZoneFilterTabs .tbtn").forEach(function(b){b.classList.remove("act")});
+  el.classList.add("act");
+  renderAdminBons();
+}
+
+function setRecapMode(mode){
+  recapMode=mode;
+  ["DAILY","MONTHLY","YEARLY","RANGE"].forEach(function(m){
+    document.getElementById("rmode-"+m).classList.toggle("act",m===mode);
+  });
+  var rBox=document.getElementById("recapRangeBox");
+  if(mode==="RANGE"){
+    animateElementIn(rBox,"panel-entering");
+  }else{
+    rBox.classList.add("hide");
+  }
+  renderRecaps();
+}
+
+function adminRescheduleOrder(id){
+  var o=db.orders.find(function(x){return x.id===id});
+  var inp=document.getElementById("resched-"+id);
+  if(!o || !inp || !inp.value)return toast("Pilih tanggal pengiriman baru terlebih dahulu.","err");
+  if(inp.value===o.dIso)return toast("Tanggal baru sama dengan tanggal saat ini.","err");
+
+  var oldLabel=o.dLabel;
+  o.dIso=inp.value;
+  o.dLabel=formatIsoToLabel(inp.value);
+  o.rescheduledNote="Jadwal diubah Administrator dari "+oldLabel;
+  save();
+  renderAdmin();
+  toast("Jadwal pengiriman "+o.bname+" dipindahkan ke "+o.dLabel+".","ok");
+}
+
+function renderAdminOrderCard(o){
+  var reschedHtml="";
+  if(o.st!=="Dibatalkan"){
+    reschedHtml='<div class="resched-box">'+
+      '<span style="font-size:11.5px;font-weight:700;color:var(--m)">📆 Pindah Hari Kirim:</span>'+
+      '<input type="date" id="resched-'+o.id+'" value="'+o.dIso+'">'+
+      '<button type="button" class="btn-s" style="background:var(--bl);color:#fff" onclick="adminRescheduleOrder(\''+o.id+'\')">Simpan Jadwal</button>'+
+    '</div>';
+  }
+
+  return'<div class="oitem '+((o.fpay==="Piutang"||(o.bonAmt||0)>0)?"bon":"")+' '+(o.st==="Dibatalkan"?"can":"")+'">'+
+    renderDateHero(o)+
+    '<div style="display:flex;justify-content:space-between;align-items:center"><strong>'+o.bname+' ('+o.loc+')</strong><span style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;background:var(--c2);border:1px solid var(--bd)">'+o.fpay+'</span></div>'+
+    '<div class="odet">'+(o.q5?"• LPG 5,5 kilogram: <b>"+o.q5+" tabung</b>"+(o.pay5?" ("+o.pay5+")":"")+"<br>":"")+(o.q12?"• LPG 12 kilogram: <b>"+o.q12+" tabung</b>"+(o.pay12?" ("+o.pay12+")":"")+"<br>":"")+(o.q50?"• LPG 50 kilogram: <b>"+o.q50+" tabung</b><br>":"")+
+    'Permintaan: '+o.rpay+' • Jalur: '+o.ch+(o.note?' ('+o.note+')':'')+'<br>Total: <b>'+rp(o.tot)+'</b></div>'+reschedHtml+'</div>';
+}
+
+function renderAdmin(){
+  var p5=db.prod.lpg5,p12=db.prod.lpg12,p50=db.prod.lpg50;
+  var bons=db.orders.filter(function(o){return o.fpay==="Piutang" || (o.bonAmt||0)>0});
+  document.getElementById("st5").textContent=p5.stock+" Tabung";
+  document.getElementById("st12").textContent=p12.stock+" Tabung";
+  document.getElementById("st50").textContent=p50.stock+" Tabung";
+  document.getElementById("stOrd").textContent=db.orders.filter(function(o){return o.st==="Menunggu Pengantaran"}).length+" Pesanan";
+  document.getElementById("stBon").textContent=rp(bons.reduce(function(a,b){return a+(b.bonAmt!=null?b.bonAmt:b.tot)},0));
+
+  populateDateFilterDropdowns("fOrd");
+  populateDateFilterDropdowns("fBon");
+
+  var todayObj=getDateObj(0);
+  if(!document.getElementById("aDirDateInput").value)document.getElementById("aDirDateInput").value=todayObj.iso;
+  if(!document.getElementById("recapFromDate").value)document.getElementById("recapFromDate").value=getDateObj(-7).iso;
+  if(!document.getElementById("recapToDate").value)document.getElementById("recapToDate").value=todayObj.iso;
+
+  filterDirBuyerDropdown();
+
+  var buyerOpts=db.buyers.map(function(b){return'<option value="'+b.id+'">'+b.name+'</option>'}).join("");
+  document.getElementById("mergeSourceAcc").innerHTML=buyerOpts;
+  document.getElementById("mergeTargetAcc").innerHTML=buyerOpts;
+  document.getElementById("delTargetAcc").innerHTML=buyerOpts;
+
+  document.getElementById("lblA5").textContent="Jumlah LPG 5,5 kilogram (Sisa Persediaan: "+p5.stock+" Tabung)";
+  document.getElementById("lblA12").textContent="Jumlah LPG 12 kilogram (Sisa Persediaan: "+p12.stock+" Tabung)";
+  document.getElementById("lblA50").textContent="Jumlah LPG 50 kilogram (Sisa Persediaan: "+p50.stock+" Tabung)";
+
+  document.getElementById("sP5").value=p5.price;document.getElementById("sHpp5").value=p5.hpp||0;document.getElementById("sS5").value=p5.stock;
+  document.getElementById("sP12").value=p12.price;document.getElementById("sHpp12").value=p12.hpp||0;document.getElementById("sS12").value=p12.stock;
+  document.getElementById("sP50").value=p50.price;document.getElementById("sHpp50").value=p50.hpp||0;document.getElementById("sS50").value=p50.stock;
+
+  var activeWa=getActiveAdminWa();
+  var waInp=document.getElementById("aAdminWaInput");
+  var waLink=document.getElementById("aAdminWaPreviewLink");
+  if(waInp)waInp.value=activeWa;
+  if(waLink){
+    waLink.href="https://wa.me/"+activeWa;
+    waLink.textContent="https://wa.me/"+activeWa;
+  }
+
+  var lockBox=document.getElementById("tomorrowLockStatusBox");
+  var lockBtn=document.getElementById("btnToggleTomorrow");
+  document.getElementById("tomorrowCloseReason").value=db.settings.tomorrowCloseReason||"";
+  if(db.settings.tomorrowClosed){
+    lockBox.innerHTML='<div class="warn-closed" style="margin-bottom:0">Status Saat Ini: <b>DITUTUP</b> (Pembeli tidak dapat memesan untuk jadwal besok).</div>';
+    lockBtn.className="btn btn-p";
+    lockBtn.textContent="Buka Kembali Pemesanan Besok";
+  }else{
+    lockBox.innerHTML='<div class="info" style="margin-bottom:0">Status Saat Ini: <b>DIBUKA</b> (Pemesanan besok berjalan normal sesuai jam 18.00 sampai 12.00 Waktu Indonesia Barat).</div>';
+    lockBtn.className="btn btn-d";
+    lockBtn.textContent="Tutup Pemesanan untuk Besok";
+  }
+
+  if(!document.getElementById("restockDate").value)document.getElementById("restockDate").value=todayObj.iso;
+
+  updDirPay();
+  renderAdminOrders();
+  renderAdminBons();
+  renderRecaps();
+  renderPwDatabase();
+}
+
+function filterDirBuyerDropdown(){
+  var q=(document.getElementById("aDirSearchAcc").value||"").toLowerCase();
+  var list=db.buyers.filter(function(b){return b.name.toLowerCase().indexOf(q)>-1});
+  var opts='<option value="">-- Tanpa Akun (Pembeli Umum atau Pengisian Manual) --</option>';
+  opts+=list.map(function(b){return'<option value="'+b.id+'">'+b.name+'</option>'}).join("");
+  document.getElementById("aDirBuyer").innerHTML=opts;
+  onDirBuyerChange();
+}
+
+function onDirBuyerChange(){
+  var val=document.getElementById("aDirBuyer").value;
+  var wrap=document.getElementById("aDirManualNameWrap");
+  if(!val){
+    animateElementIn(wrap,"panel-entering");
+  }else{
+    wrap.classList.add("hide");
+  }
+}
+
+function renderAdminOrders(){
+  var q=(document.getElementById("fOrdSearch").value||"").toLowerCase();
+  var dVal=document.getElementById("fOrdDay").value;
+  var mVal=document.getElementById("fOrdMonth").value;
+  var yVal=document.getElementById("fOrdYear").value;
+  var hasFilter=!!(q||dVal||mVal||yVal);
+
+  var filtered=db.orders.filter(function(o){
+    if(!matchDateFilter(o.dIso,dVal,mVal,yVal))return false;
+    if(q){
+      var hay=(o.bname+" "+o.loc+" "+o.fpay+" "+o.ch+" "+o.dLabel).toLowerCase();
+      if(hay.indexOf(q)===-1)return false;
+    }
+    return true;
+  });
+
+  if(hasFilter){
+    document.getElementById("aOrdList").innerHTML=
+      '<div class="sec-heading"><span>Hasil Penyaringan Pesanan</span><span>'+filtered.length+' Transaksi</span></div>'+
+      (filtered.length?filtered.map(renderAdminOrderCard).join(""):'<div class="card" style="text-align:center;color:var(--m)">Tidak ditemukan transaksi yang sesuai dengan penyaringan.</div>');
+    return;
+  }
+
+  var todayObj=getDateObj(0),tmrwObj=getDateObj(1);
+  var ordToday=filtered.filter(function(o){return o.dIso===todayObj.iso});
+  var ordTmrw=filtered.filter(function(o){return o.dIso===tmrwObj.iso});
+  var ordOther=filtered.filter(function(o){return o.dIso!==todayObj.iso&&o.dIso!==tmrwObj.iso});
+
+  var ordHtml="";
+  ordHtml+='<div class="sec-heading"><span>📅 Pembelian Hari Ini ('+todayObj.label+')</span><span>'+ordToday.length+' Transaksi</span></div>';
+  ordHtml+=ordToday.length?ordToday.map(renderAdminOrderCard).join(""):'<div class="card" style="text-align:center;color:var(--m);font-size:13px">Belum ada transaksi untuk hari ini.</div>';
+
+  ordHtml+='<div class="sec-heading"><span>📆 Pembelian Besok ('+tmrwObj.label+')</span><span>'+ordTmrw.length+' Transaksi</span></div>';
+  ordHtml+=ordTmrw.length?ordTmrw.map(renderAdminOrderCard).join(""):'<div class="card" style="text-align:center;color:var(--m);font-size:13px">Belum ada pesanan terjadwal untuk besok.</div>';
+
+  if(ordOther.length){
+    ordHtml+='<div class="sec-heading"><span>🗂️ Riwayat Tanggal Lainnya</span><span>'+ordOther.length+' Transaksi</span></div>';
+    ordHtml+=ordOther.map(renderAdminOrderCard).join("");
+  }
+  document.getElementById("aOrdList").innerHTML=ordHtml;
+}
+
+function renderAdminBons(){
+  var q=(document.getElementById("fBonSearch").value||"").toLowerCase();
+  var dVal=document.getElementById("fBonDay").value;
+  var mVal=document.getElementById("fBonMonth").value;
+  var yVal=document.getElementById("fBonYear").value;
+
+  var bons=db.orders.filter(function(o){
+    if(o.fpay!=="Piutang" && (o.bonAmt||0)<=0)return false;
+    if(!matchDateFilter(o.dIso,dVal,mVal,yVal))return false;
+    if(q&&(o.bname+" "+o.loc+" "+o.dLabel).toLowerCase().indexOf(q)===-1)return false;
+    return true;
+  });
+
+  var zonesToRender=bonZoneFilter==="ALL"?ZONES:[bonZoneFilter];
+  var bonHtml=zonesToRender.map(function(zoneName){
+    var zBons=bons.filter(function(o){
+      var z=o.bonZone||o.loc;
+      if(ZONES.indexOf(z)===-1)z="Gontor 1";
+      return z===zoneName;
+    });
+    var zTotal=zBons.reduce(function(a,b){return a+(b.bonAmt!=null?b.bonAmt:b.tot)},0);
+
+    var byDate={};
+    zBons.forEach(function(o){
+      var key=o.dIso+"||"+o.dLabel;
+      if(!byDate[key])byDate[key]=[];
+      byDate[key].push(o);
+    });
+
+    var dateKeys=Object.keys(byDate).sort().reverse();
+    var bodyHtml="";
+    if(!dateKeys.length){
+      bodyHtml='<div style="text-align:center;color:var(--m);font-size:12px;padding:8px">Tidak terdapat catatan piutang pada zona '+zoneName+'.</div>';
+    }else{
+      bodyHtml=dateKeys.map(function(dk){
+        var parts=dk.split("||");
+        var dateLabel=parts[1];
+        var itemsInDate=byDate[dk];
+
+        var byAccount={};
+        itemsInDate.forEach(function(item){
+          if(!byAccount[item.bname])byAccount[item.bname]=[];
+          byAccount[item.bname].push(item);
+        });
+
+        var accHtml=Object.keys(byAccount).map(function(accName){
+          var accItems=byAccount[accName];
+          var accTotal=accItems.reduce(function(s,x){return s+(x.bonAmt!=null?x.bonAmt:x.tot)},0);
+          var trxRows=accItems.map(function(tr){
+            var bVal=(tr.bonAmt!=null?tr.bonAmt:tr.tot);
+            var canSlip=((tr.q5||0)===0 && ((tr.q12||0)>0 || (tr.q50||0)>0));
+            return'<div style="border-top:1px dashed var(--bd);padding-top:7px;margin-top:7px;font-size:12.5px">'+
+              (tr.q5?'• LPG 5,5 kilogram: <b>'+tr.q5+' tabung</b> ':'')+
+              (tr.q12?'• LPG 12 kilogram: <b>'+tr.q12+' tabung</b> ':'')+
+              (tr.q50?'• LPG 50 kilogram: <b>'+tr.q50+' tabung</b> ':'')+
+              '<span style="color:var(--m)">('+tr.ch+')</span> '+
+              '— <b>'+rp(bVal)+'</b>'+
+              '<div style="display:flex;gap:6px;margin-top:6px">'+
+                '<button type="button" class="btn-s" onclick="aPaid(\''+tr.id+'\',\'Lunas Tunai\')" style="background:var(--pm);color:#fff">Lunasi melalui Tunai</button>'+
+                (canSlip?'<button type="button" class="btn-s" onclick="aPaid(\''+tr.id+'\',\'Lunas Slip Administrasi\')" style="background:var(--bl);color:#fff">Lunasi melalui Slip Administrasi</button>':'')+
+              '</div></div>';
+          }).join("");
+
+          return'<div class="acc-bon-card">'+
+            '<div style="display:flex;justify-content:space-between;align-items:center"><strong>👤 '+accName+'</strong><strong style="color:var(--d)">Total: '+rp(accTotal)+'</strong></div>'+
+            trxRows+'</div>';
+        }).join("");
+
+        return'<div class="date-grp"><div class="date-grp-title"><span>📅 '+dateLabel+'</span><span>'+itemsInDate.length+' Piutang</span></div>'+accHtml+'</div>';
+      }).join("");
+    }
+
+    return'<div class="zone-sec"><div class="zone-hdr"><span>📍 ZONA: '+zoneName.toUpperCase()+'</span><span>'+rp(zTotal)+'</span></div><div class="zone-body">'+bodyHtml+'</div></div>';
+  }).join("");
+
+  document.getElementById("aBonList").innerHTML=bonHtml;
+}
+
+/* PERHITUNGAN HARGA POKOK PEMBELIAN, OMZET KOTOR, DAN LABA BERSIH */
+function calcOrderHpp(o){
+  if(o.hppTot!=null)return o.hppTot;
+  return((o.q5||0)*(db.prod.lpg5.hpp||0))+((o.q12||0)*(db.prod.lpg12.hpp||0))+((o.q50||0)*(db.prod.lpg50.hpp||0));
+}
+
+function getFilteredRecapData(){
+  var q=(document.getElementById("fRecapSearch").value||"").toLowerCase();
+  var fDate=document.getElementById("recapFromDate").value || "0000-00-00";
+  var tDate=document.getElementById("recapToDate").value || "9999-99-99";
+
+  var orders=db.orders.filter(function(o){
+    if(o.st==="Dibatalkan")return false;
+    if(recapMode==="RANGE" && (o.dIso<fDate || o.dIso>tDate))return false;
+    if(q && (o.bname+" "+o.loc+" "+o.fpay+" "+o.ch).toLowerCase().indexOf(q)===-1)return false;
+    return true;
+  }).map(function(o){
+    var hpp=calcOrderHpp(o);
+    var laba=o.tot-hpp;
+    return Object.assign({},o,{_hpp:hpp,_laba:laba});
+  });
+
+  return orders;
+}
+
+function buildGroupedRecapHtml(ordersList,isNetMode){
+  var groups={};
+  if(recapMode==="RANGE"){
+    var fDate=document.getElementById("recapFromDate").value || "0000-00-00";
+    var tDate=document.getElementById("recapToDate").value || "9999-99-99";
+    groups["RANGE"]={title:"📆 "+formatIsoToLabel(fDate)+" sampai dengan "+formatIsoToLabel(tDate),items:ordersList};
+  }else{
+    ordersList.forEach(function(o){
+      var key="",title="";
+      if(recapMode==="DAILY"){key=o.dIso;title="📅 "+o.dLabel;}
+      else if(recapMode==="MONTHLY"){key=o.dIso.slice(0,7);title="🗓️ Bulan "+formatMonthKeyToLabel(key);}
+      else{key=o.dIso.slice(0,4);title="📊 Tahun "+key;}
+      if(!groups[key])groups[key]={title:title,items:[]};
+      groups[key].items.push(o);
+    });
+  }
+
+  var keys=Object.keys(groups).sort().reverse();
+  if(!keys.length || (recapMode==="RANGE" && groups["RANGE"].items.length===0)){
+    return'<div class="card" style="text-align:center;color:var(--m);font-size:13px">Belum terdapat data transaksi pada periode ini.</div>';
+  }
+
+  return keys.map(function(k){
+    var grp=groups[k];
+    var sumQ5=0,sumQ12=0,sumQ50=0,sumKotor=0,sumHpp=0,sumLaba=0;
+    grp.items.forEach(function(o){
+      sumQ5+=(o.q5||0);sumQ12+=(o.q12||0);sumQ50+=(o.q50||0);
+      sumKotor+=o.tot;sumHpp+=o._hpp;sumLaba+=o._laba;
+    });
+
+    var itemListHtml=grp.items.map(function(o){
+      return'<div style="border-top:1px solid var(--bd);padding:8px 0;font-size:12.5px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px">'+
+        '<div><strong>'+o.bname+'</strong> <span style="color:var(--m)">('+o.loc+' • '+o.dLabel+')</span><br>'+
+        '<span>'+(o.q5?o.q5+' tabung 5,5 kilogram ':'')+(o.q12?o.q12+' tabung 12 kilogram ':'')+(o.q50?o.q50+' tabung 50 kilogram ':'')+'• <b>'+o.fpay+'</b></span><br>'+
+        '<span style="font-size:11px;color:var(--m)">Omzet Kotor: '+rp(o.tot)+' | Harga Modal: '+rp(o._hpp)+'</span></div>'+
+        '<strong style="color:'+(isNetMode?'var(--pl)':'var(--bl)')+';white-space:nowrap">'+(isNetMode?rp(o._laba):rp(o.tot))+'</strong></div>';
+    }).join("");
+
+    var mainVal=isNetMode?sumLaba:sumKotor;
+    var mainLabel=isNetMode?'Laba Bersih (Dikurangi Harga Modal)':'Total Omzet Kotor';
+
+    return'<div class="recap-grp-card">'+
+      '<div class="recap-grp-hdr '+(isNetMode?'':'kotor')+'"><span>'+grp.title+'</span><span>'+grp.items.length+' Transaksi</span></div>'+
+      '<div class="recap-grp-body">'+
+        '<div class="recap-mini-grid">'+
+          '<div class="recap-mini-box"><span>LPG 5,5 kilogram</span><strong>'+sumQ5+' Tabung</strong></div>'+
+          '<div class="recap-mini-box"><span>LPG 12 kilogram</span><strong>'+sumQ12+' Tabung</strong></div>'+
+          '<div class="recap-mini-box"><span>LPG 50 kilogram</span><strong>'+sumQ50+' Tabung</strong></div>'+
+        '</div>'+
+        '<div class="sgrid" style="margin-bottom:8px">'+
+          '<div class="recap-mini-box"><span>Omzet Kotor</span><strong style="color:var(--bl)">'+rp(sumKotor)+'</strong></div>'+
+          '<div class="recap-mini-box"><span>Total Harga Modal</span><strong style="color:var(--d)">− '+rp(sumHpp)+'</strong></div>'+
+        '</div>'+
+        '<div style="padding:9px 12px;background:'+(isNetMode?'var(--pb)':'var(--blb)')+';border:1px solid '+(isNetMode?'var(--pm)':'var(--bl)')+';border-radius:9px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'+
+          '<span style="font-size:12.5px;font-weight:700">'+mainLabel+'</span>'+
+          '<strong style="font-size:15px;color:'+(isNetMode?'var(--pl)':'var(--bl)')+'">'+rp(mainVal)+'</strong>'+
+        '</div>'+
+        '<details><summary style="font-size:12px;font-weight:700;color:var(--pl);cursor:pointer;padding:4px 0">Lihat Rincian '+grp.items.length+' Transaksi ▾</summary>'+
+        '<div style="margin-top:6px">'+itemListHtml+'</div></details>'+
+      '</div></div>';
+  }).join("");
+}
+
+function renderRecaps(){
+  var orders=getFilteredRecapData();
+  var totKotor=orders.reduce(function(a,b){return a+b.tot},0);
+  var totHpp=orders.reduce(function(a,b){return a+b._hpp},0);
+  var totBersih=totKotor-totHpp;
+
+  document.getElementById("totBersihSummary").textContent=rp(totBersih);
+  document.getElementById("cntBersihSummary").textContent="Total Harga Pokok Pembelian: "+rp(totHpp);
+  document.getElementById("totKotorSummary").textContent=rp(totKotor);
+  document.getElementById("cntKotorSummary").textContent=orders.length+" Total Transaksi";
+
+  document.getElementById("recapBersihContainer").innerHTML=buildGroupedRecapHtml(orders,true);
+  document.getElementById("recapKotorContainer").innerHTML=buildGroupedRecapHtml(orders,false);
+
+  document.getElementById("restockHistoryList").innerHTML=db.restocks.length?db.restocks.map(function(r){
+    return'<div class="log-row" style="border-inline-start:4px solid var(--pm)">'+
+      '<div><strong>📅 '+r.dLabel+'</strong> • '+r.note+'<br>'+
+      'Masuk: <b>+'+(r.q5||0)+' tabung (5,5 kilogram)</b> | <b>+'+(r.q12||0)+' tabung (12 kilogram)</b> | <b>+'+(r.q50||0)+' tabung (50 kilogram)</b></div></div>';
+  }).join(""):'<div style="font-size:12.5px;color:var(--m)">Belum ada catatan kedatangan agen.</div>';
+
+  var totalIn5=0,totalOut5=0,totalIn12=0,totalOut12=0,totalIn50=0,totalOut50=0;
+  db.stockLogs.forEach(function(l){
+    if(l.d5>0)totalIn5+=l.d5;else totalOut5+=Math.abs(l.d5||0);
+    if(l.d12>0)totalIn12+=l.d12;else totalOut12+=Math.abs(l.d12||0);
+    if((l.d50||0)>0)totalIn50+=l.d50;else totalOut50+=Math.abs(l.d50||0);
+  });
+
+  document.getElementById("stockRecapSummary").innerHTML=
+    '<div class="odet" style="margin:0">'+
+      '<b>LPG 5,5 kilogram:</b> Masuk +'+totalIn5+' | Keluar -'+totalOut5+' | <b>Sisa: '+db.prod.lpg5.stock+' tabung</b><br>'+
+      '<b>LPG 12 kilogram:</b> Masuk +'+totalIn12+' | Keluar -'+totalOut12+' | <b>Sisa: '+db.prod.lpg12.stock+' tabung</b><br>'+
+      '<b>LPG 50 kilogram:</b> Masuk +'+totalIn50+' | Keluar -'+totalOut50+' | <b>Sisa: '+db.prod.lpg50.stock+' tabung</b>'+
+    '</div>';
+
+  var stkGroups={};
+  db.stockLogs.forEach(function(l){
+    if(recapMode==="RANGE"){
+      var fD=document.getElementById("recapFromDate").value || "0000-00-00";
+      var tD=document.getElementById("recapToDate").value || "9999-99-99";
+      if(l.dIso<fD || l.dIso>tD)return;
+      if(!stkGroups["RANGE"])stkGroups["RANGE"]={title:"📆 Mutasi Persediaan Rentang Terpilih",logs:[]};
+      stkGroups["RANGE"].logs.push(l);
+    }else{
+      var sKey="",sTitle="";
+      if(recapMode==="DAILY"){sKey=l.dIso;sTitle="📅 "+l.dLabel;}
+      else if(recapMode==="MONTHLY"){sKey=l.dIso.slice(0,7);sTitle="🗓️ Bulan "+formatMonthKeyToLabel(sKey);}
+      else{sKey=l.dIso.slice(0,4);sTitle="📊 Tahun "+sKey;}
+      if(!stkGroups[sKey])stkGroups[sKey]={title:sTitle,logs:[]};
+      stkGroups[sKey].logs.push(l);
+    }
+  });
+
+  var sKeys=Object.keys(stkGroups).sort().reverse();
+  document.getElementById("stockGroupedContainer").innerHTML=sKeys.length?sKeys.map(function(sk){
+    var sg=stkGroups[sk];
+    var rowsHtml=sg.logs.map(function(l){
+      var m5=l.d5?(l.d5>0?'<span style="color:var(--pl)">+'+l.d5+'</span>':'<span style="color:var(--d)">'+l.d5+'</span>')+' (5,5 kilogram) ':'';
+      var m12=l.d12?(l.d12>0?'<span style="color:var(--pl)">+'+l.d12+'</span>':'<span style="color:var(--d)">'+l.d12+'</span>')+' (12 kilogram) ':'';
+      var m50=l.d50?(l.d50>0?'<span style="color:var(--pl)">+'+l.d50+'</span>':'<span style="color:var(--d)">'+l.d50+'</span>')+' (50 kilogram)':'';
+      return'<div class="log-row" style="margin-bottom:6px"><div><strong>'+l.type+'</strong> • <span style="color:var(--m)">'+l.time+'</span><br>'+
+        l.note+'<br>Mutasi: <b>'+m5+m12+m50+'</b> → Sisa: <b>'+l.rem5+'</b> (5,5 kilogram) | <b>'+l.rem12+'</b> (12 kilogram) | <b>'+(l.rem50!=null?l.rem50:db.prod.lpg50.stock)+'</b> (50 kilogram)</div></div>';
+    }).join("");
+    return'<div style="margin-top:10px"><div style="font-size:12.5px;font-weight:800;color:var(--pl);margin-bottom:6px">'+sg.title+' ('+sg.logs.length+' Aktivitas)</div>'+rowsHtml+'</div>';
+  }).join(""):'<div style="font-size:12.5px;color:var(--m)">Belum terdapat catatan mutasi persediaan pada periode ini.</div>';
+}
+
+/* UNDUH LAPORAN REKAPAN DALAM FORMAT CSV */
+function exportRecapCsv(type){
+  var orders=getFilteredRecapData();
+  if(!orders.length)return toast("Tidak ada data rekapan untuk diunduh.","err");
+
+  var todayIso=getDateObj(0).iso;
+  var filename="Laporan_La_Tansa_Gas_Center_"+type+"_"+todayIso+".csv";
+  var lines=[];
+  lines.push("LA TANSA GAS CENTER - PONDOK MODERN DARUSSALAM GONTOR");
+  lines.push("Jenis Laporan;"+type+";Waktu Unduh;"+nowStamp());
+  lines.push("");
+
+  var sum5=0,sum12=0,sum50=0,sumKotor=0,sumHpp=0,sumLaba=0;
+
+  if(type==="BERSIH"){
+    lines.push("Nomor;Kode Transaksi;Tanggal;Hari dan Tanggal;Nama Pembeli;Zona;Jalur Transaksi;LPG 5,5 Kilogram;LPG 12 Kilogram;LPG 50 Kilogram;Status Pembayaran;Omzet Kotor (Rupiah);Harga Pokok Pembelian (Rupiah);Laba Bersih (Rupiah)");
+    orders.forEach(function(o,idx){
+      sum5+=(o.q5||0);sum12+=(o.q12||0);sum50+=(o.q50||0);
+      sumKotor+=(o.tot||0);sumHpp+=(o._hpp||0);sumLaba+=(o._laba||0);
+      lines.push([
+        idx+1,o.id,o.dIso,o.dLabel,o.bname,o.loc,o.ch,
+        o.q5||0,o.q12||0,o.q50||0,o.fpay,
+        o.tot||0,o._hpp||0,o._laba||0
+      ].join(";"));
+    });
+    lines.push(["TOTAL KESELURUHAN","","","","","",orders.length+" Transaksi",sum5,sum12,sum50,"",sumKotor,sumHpp,sumLaba].join(";"));
+  }else if(type==="KOTOR"){
+    lines.push("Nomor;Kode Transaksi;Tanggal;Hari dan Tanggal;Nama Pembeli;Zona;Jalur Transaksi;LPG 5,5 Kilogram;LPG 12 Kilogram;LPG 50 Kilogram;Status Pembayaran;Omzet Kotor (Rupiah)");
+    orders.forEach(function(o,idx){
+      sum5+=(o.q5||0);sum12+=(o.q12||0);sum50+=(o.q50||0);
+      sumKotor+=(o.tot||0);
+      lines.push([
+        idx+1,o.id,o.dIso,o.dLabel,o.bname,o.loc,o.ch,
+        o.q5||0,o.q12||0,o.q50||0,o.fpay,o.tot||0
+      ].join(";"));
+    });
+    lines.push(["TOTAL KESELURUHAN","","","","","",orders.length+" Transaksi",sum5,sum12,sum50,"",sumKotor].join(";"));
+  }else{
+    lines.push("Nomor;Kode Transaksi;Tanggal;Hari dan Tanggal;Nama Pembeli;Zona;Jalur Transaksi;LPG 5,5 Kilogram;LPG 12 Kilogram;LPG 50 Kilogram;Status Pembayaran;Omzet Kotor (Rupiah);Harga Pokok Pembelian (Rupiah);Laba Bersih (Rupiah)");
+    orders.forEach(function(o,idx){
+      sum5+=(o.q5||0);sum12+=(o.q12||0);sum50+=(o.q50||0);
+      sumKotor+=(o.tot||0);sumHpp+=(o._hpp||0);sumLaba+=(o._laba||0);
+      lines.push([
+        idx+1,o.id,o.dIso,o.dLabel,o.bname,o.loc,o.ch,
+        o.q5||0,o.q12||0,o.q50||0,o.fpay,
+        o.tot||0,o._hpp||0,o._laba||0
+      ].join(";"));
+    });
+    lines.push(["TOTAL KESELURUHAN","","","","","",orders.length+" Transaksi",sum5,sum12,sum50,"",sumKotor,sumHpp,sumLaba].join(";"));
+  }
+
+  var csvContent="\ufeff"+lines.join("\r\n");
+  var blob=new Blob([csvContent],{type:"text/csv;charset=utf-8;"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;
+  a.download=filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast("Berkas laporan ("+filename+") berhasil diunduh.","ok");
+}
+
+function renderPwDatabase(){
+  var q=(document.getElementById("fPwSearch").value||"").toLowerCase();
+  var html="";
+
+  if("administrator".indexOf(q)>-1){
+    html+='<div class="pw-row" style="border-inline-start:4px solid var(--p)"><div><strong>⚙️ Administrator</strong><div style="font-size:12.5px;color:var(--m)">Kata Sandi: <b>'+db.pw.admin+'</b></div></div>'+
+      '<button type="button" class="btn-s" style="background:var(--pb);color:var(--pl)" onclick="openSysPwModal(\'ADMIN\')">Ubah Kata Sandi</button></div>';
+  }
+  if("petugas distribusi".indexOf(q)>-1){
+    html+='<div class="pw-row" style="border-inline-start:4px solid var(--bl)"><div><strong>🚚 Petugas Distribusi</strong><div style="font-size:12.5px;color:var(--m)">Kata Sandi: <b>'+db.pw.courier+'</b></div></div>'+
+      '<button type="button" class="btn-s" style="background:var(--blb);color:var(--bl)" onclick="openSysPwModal(\'COURIER\')">Ubah Kata Sandi</button></div>';
+  }
+
+  var list=db.buyers.filter(function(b){return b.name.toLowerCase().indexOf(q)>-1});
+  html+=list.map(function(b){
+    var statusBadge="";
+    if(b.pwStatus==="DEFAULT"){
+      statusBadge='<span class="pill sok">Kata Sandi Bawaan</span>';
+    }else if(b.pwStatus==="CUSTOM_NEW"){
+      statusBadge='<span class="pill pblue">✨ Akun Baru (Kata Sandi Pilihan Pengguna • '+b.pwUpdatedAt+')</span>';
+    }else if(b.pwStatus==="CHANGED_BY_USER"){
+      statusBadge='<span class="pill pblue">✓ Diubah Pembeli ('+b.pwUpdatedAt+')</span>';
+    }else if(b.pwStatus==="RESET_BY_ADMIN"){
+      statusBadge='<span class="pill slow">↻ Diatur Ulang Administrator ('+b.pwUpdatedAt+')</span>';
+    }
+
+    return'<div class="pw-row">'+
+      '<div><strong>👤 '+b.name+'</strong>'+
+      '<div style="font-size:12.5px;margin-top:3px">Kata Sandi Aktif: <b style="color:var(--pl);background:var(--c2);padding:2px 7px;border-radius:5px;border:1px solid var(--bd)">'+b.pass+'</b></div>'+
+      statusBadge+'</div>'+
+      '<div style="display:flex;gap:6px">'+
+        '<button type="button" class="btn-s" style="background:var(--gb);color:var(--g)" onclick="resetBuyerPwDefault(\''+b.id+'\')">Atur Ulang ke bismillah123</button>'+
+      '</div></div>';
+  }).join("");
+
+  document.getElementById("pwDatabaseList").innerHTML=html;
+}
+
+function resetBuyerPwDefault(bid){
+  var b=db.buyers.find(function(x){return x.id===bid});
+  if(!b)return;
+  b.pass=DEFAULT_PW;
+  b.pwStatus="RESET_BY_ADMIN";
+  b.pwUpdatedAt=nowStamp();
+  save();renderAdmin();
+  toast("Kata sandi akun \""+b.name+"\" dikembalikan ke "+DEFAULT_PW+".","ok");
+}
+
+function openSysPwModal(sysRole){
+  pendingSysRoleReset=sysRole;
+  var label=sysRole==="ADMIN"?"Administrator":"Petugas Distribusi";
+  document.getElementById("sysPwModalTitle").textContent="Ubah Kata Sandi "+label;
+  document.getElementById("sysPwModalInput").value="";
+  document.getElementById("sysPwModal").classList.remove("hide");
+}
+
+function closeSysPwModal(){
+  pendingSysRoleReset=null;
+  document.getElementById("sysPwModal").classList.add("hide");
+}
+
+function confirmSysPwModal(){
+  var np=document.getElementById("sysPwModalInput").value.trim();
+  if(!np)return toast("Mohon masukkan kata sandi baru terlebih dahulu.","err");
+  var label=pendingSysRoleReset==="ADMIN"?"Administrator":"Petugas Distribusi";
+  if(pendingSysRoleReset==="ADMIN")db.pw.admin=np;
+  else db.pw.courier=np;
+  save();
+  closeSysPwModal();
+  renderPwDatabase();
+  toast("Kata sandi "+label+" berhasil diperbarui.","ok");
+}
+
+function saveAgentRestock(){
+  var rDate=document.getElementById("restockDate").value;
+  var rNote=document.getElementById("restockNote").value.trim()||"Kedatangan Agen Gas LPG";
+  var q5=parseInt(document.getElementById("restockQ5").value,10)||0;
+  var q12=parseInt(document.getElementById("restockQ12").value,10)||0;
+  var q50=parseInt(document.getElementById("restockQ50").value,10)||0;
+  if(!rDate)return toast("Mohon pilih tanggal kedatangan agen.","err");
+  if(!q5&&!q12&&!q50)return toast("Mohon masukkan jumlah tabung masuk minimal 1.","err");
+
+  db.prod.lpg5.stock+=q5;
+  db.prod.lpg12.stock+=q12;
+  db.prod.lpg50.stock+=q50;
+  var dLabel=formatIsoToLabel(rDate);
+  db.restocks.unshift({id:"KEDATANGAN-"+Date.now(),dIso:rDate,dLabel:dLabel,note:rNote,q5:q5,q12:q12,q50:q50});
+  logStockMovement("Penambahan Persediaan Agen",rNote+" ("+dLabel+")",q5,q12,q50,rDate,dLabel);
+  save();
+  document.getElementById("restockNote").value="";
+  document.getElementById("restockQ5").value=0;
+  document.getElementById("restockQ12").value=0;
+  document.getElementById("restockQ50").value=0;
+  renderAdmin();
+  toast("Kedatangan agen dicatat dan persediaan bertambah.","ok");
+}
+
+function toggleTomorrowLock(){
+  db.settings.tomorrowClosed=!db.settings.tomorrowClosed;
+  var rsn=document.getElementById("tomorrowCloseReason").value.trim();
+  if(rsn)db.settings.tomorrowCloseReason=rsn;
+  save();renderAdmin();
+  toast(db.settings.tomorrowClosed?"Pemesanan untuk jadwal besok resmi ditutup.":"Pemesanan untuk jadwal besok dibuka kembali.","ok");
+}
+
+function combineAccounts(){
+  var srcId=document.getElementById("mergeSourceAcc").value;
+  var tgtId=document.getElementById("mergeTargetAcc").value;
+  if(!srcId||!tgtId||srcId===tgtId)return toast("Pilih dua akun yang berbeda untuk digabungkan.","err");
+  var srcB=db.buyers.find(function(b){return b.id===srcId});
+  var tgtB=db.buyers.find(function(b){return b.id===tgtId});
+  if(!srcB||!tgtB)return;
+
+  var movedCount=0;
+  db.orders.forEach(function(o){
+    if(o.bid===srcB.id){
+      o.bid=tgtB.id;
+      o.bname=tgtB.name;
+      movedCount++;
+    }
+  });
+  db.buyers=db.buyers.filter(function(b){return b.id!==srcB.id});
+  save();renderAdmin();
+  toast("Berhasil memindahkan "+movedCount+" transaksi dari "+srcB.name+" ke "+tgtB.name+".","ok");
+}
+
+function deleteBuyerAccount(){
+  var delId=document.getElementById("delTargetAcc").value;
+  var b=db.buyers.find(function(x){return x.id===delId});
+  if(!b)return;
+  db.buyers=db.buyers.filter(function(x){return x.id!==delId});
+  save();renderAdmin();
+  toast("Akun pembeli \""+b.name+"\" telah dihapus.","ok");
+}
+
+function aPaid(id,v){
+  var o=db.orders.find(function(x){return x.id===id});
+  if(o){
+    o.fpay=v;
+    o.bonAmt=0;
+    save();renderAdmin();toast("Piutang ditandai lunas melalui "+v+".","ok");
+  }
+}
+
+function updDirPay(){
+  var q5=parseInt(document.getElementById("aQ5").value,10)||0;
+  var q12=parseInt(document.getElementById("aQ12").value,10)||0;
+  var q50=parseInt(document.getElementById("aQ50").value,10)||0;
+  var canSlip=(q5===0 && (q12>0 || q50>0));
+  document.getElementById("aDirPay").innerHTML=
+    '<option value="Lunas Tunai">Lunas Tunai</option>'+
+    '<option value="Piutang">Piutang</option>'+
+    (canSlip?'<option value="Lunas Slip Administrasi">Lunas Slip Administrasi</option>':'');
+}
+
+function saveDirOrder(){
+  var bId=document.getElementById("aDirBuyer").value;
+  var buyerId="UMUM",buyerName="";
+
+  if(bId){
+    var b=db.buyers.find(function(x){return x.id===bId});
+    if(!b)return toast("Akun pembeli tidak sah.","err");
+    buyerId=b.id;
+    buyerName=b.name;
+  }else{
+    buyerName=document.getElementById("aDirManualName").value.trim() || "Pembeli Umum (Tanpa Akun)";
+  }
+
+  var zoneSel=document.getElementById("aDirZoneSelect").value || "Gontor 1";
+  var manualNote=document.getElementById("aDirManualLoc").value.trim()||"Pengambilan Langsung di Agen";
+  var q5=parseInt(document.getElementById("aQ5").value,10)||0;
+  var q12=parseInt(document.getElementById("aQ12").value,10)||0;
+  var q50=parseInt(document.getElementById("aQ50").value,10)||0;
+  if(!q5&&!q12&&!q50)return toast("Mohon masukkan jumlah tabung minimal 1.","err");
+  if(q5>db.prod.lpg5.stock||q12>db.prod.lpg12.stock||q50>db.prod.lpg50.stock)return toast("Persediaan tabung tidak mencukupi.","err");
+
+  var pay=document.getElementById("aDirPay").value;
+  if(q5>0 && pay==="Lunas Slip Administrasi")return toast("Pembelian tabung 5,5 kilogram tidak dapat menggunakan metode Slip Administrasi.","err");
+
+  var dateIso=document.getElementById("aDirDateInput").value || getDateObj(0).iso;
+  var dateLabel=formatIsoToLabel(dateIso);
+  var totalNominal=(q5*db.prod.lpg5.price)+(q12*db.prod.lpg12.price)+(q50*db.prod.lpg50.price);
+  var totalHpp=(q5*(db.prod.lpg5.hpp||0))+(q12*(db.prod.lpg12.hpp||0))+(q50*(db.prod.lpg50.hpp||0));
+
+  db.prod.lpg5.stock-=q5;
+  db.prod.lpg12.stock-=q12;
+  db.prod.lpg50.stock-=q50;
+
+  db.orders.unshift({
+    id:"ADMINISTRATOR-"+Date.now().toString().slice(-6),
+    bid:buyerId,
+    bname:buyerName,
+    loc:zoneSel,
+    bonZone:zoneSel,
+    note:manualNote,
+    dIso:dateIso,dLabel:dateLabel,
+    q5:q5,q12:q12,q50:q50,
+    tot:totalNominal,
+    hppTot:totalHpp,
+    bonAmt:(pay==="Piutang"?totalNominal:0),
+    rpay:pay,fpay:pay,st:"Selesai",ch:"Pembelian Langsung di Agen",
+    at:new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+" Waktu Indonesia Barat"
+  });
+  logStockMovement("Penjualan Langsung di Agen","Transaksi langsung "+buyerName+" ("+manualNote+")",-q5,-q12,-q50,dateIso,dateLabel);
+  save();
+  document.getElementById("aQ5").value=0;
+  document.getElementById("aQ12").value=0;
+  document.getElementById("aQ50").value=0;
+  document.getElementById("aDirManualName").value="";
+  renderAdmin();aTab("ord");toast("Transaksi langsung berhasil dicatat untuk "+buyerName+".","ok");
+}
+
+function saveSP(){
+  var old5=db.prod.lpg5.stock,old12=db.prod.lpg12.stock,old50=db.prod.lpg50.stock;
+  var new5=Math.max(0,parseInt(document.getElementById("sS5").value,10)||0);
+  var new12=Math.max(0,parseInt(document.getElementById("sS12").value,10)||0);
+  var new50=Math.max(0,parseInt(document.getElementById("sS50").value,10)||0);
+  db.prod.lpg5.price=parseInt(document.getElementById("sP5").value,10)||0;
+  db.prod.lpg5.hpp=parseInt(document.getElementById("sHpp5").value,10)||0;
+  db.prod.lpg5.stock=new5;
+  db.prod.lpg12.price=parseInt(document.getElementById("sP12").value,10)||0;
+  db.prod.lpg12.hpp=parseInt(document.getElementById("sHpp12").value,10)||0;
+  db.prod.lpg12.stock=new12;
+  db.prod.lpg50.price=parseInt(document.getElementById("sP50").value,10)||0;
+  db.prod.lpg50.hpp=parseInt(document.getElementById("sHpp50").value,10)||0;
+  db.prod.lpg50.stock=new50;
+  logStockMovement("Penyesuaian Persediaan Administrator","Pembaruan manual persediaan oleh Administrator",new5-old5,new12-old12,new50-old50);
+  save();renderAdmin();toast("Persediaan, harga jual, dan harga pokok pembelian berhasil diperbarui.","ok");
+}
+
+function addBuyer(){
+  var nm=document.getElementById("aNewB").value.trim();
+  var pw=document.getElementById("aNewBPw").value.trim() || DEFAULT_PW;
+  if(!nm)return toast("Mohon masukkan nama pembeli baru.","err");
+  db.buyers.push({id:"b"+Date.now(),name:nm,pass:pw,pwStatus:(pw===DEFAULT_PW?"DEFAULT":"CUSTOM_NEW"),pwUpdatedAt:nowStamp()});
+  save();document.getElementById("aNewB").value="";document.getElementById("aNewBPw").value=DEFAULT_PW;renderAdmin();
+  toast("Akun pembeli baru berhasil ditambahkan.","ok");
+}
+
+rolloverUndeliveredOrders();
+fillBuyers("");
+</script>
+</body>
+</html>
