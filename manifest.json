@@ -1,0 +1,15 @@
+{
+  "name": "La Tansa Gas Center",
+  "short_name": "La Tansa Gas",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1e6b3b",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
